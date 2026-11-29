@@ -64,9 +64,6 @@
   <!-- TELA BASE DE APRESENTAÇÃO DEMO (PORTFÓLIO) -->
   <!-- ========================================== -->
   <div id="demo-splash-screen" class="demo-splash-screen">
-    <div class="demo-splash-backdrop"></div>
-    <div class="demo-splash-ambient-glow"></div>
-    
     <div class="demo-splash-card glass-panel">
       <div class="demo-splash-badge">
         <span class="demo-pulse-orb"></span>
@@ -75,49 +72,18 @@
       
       <div class="demo-splash-brand">
         <div class="demo-logo-wrap">
-          <i class="fa-solid fa-wand-magic-sparkles demo-logo-icon"></i>
-          <div class="demo-logo-ring"></div>
+          <svg class="demo-logo-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
         </div>
-        <h1 class="demo-splash-title">Binaural Labs <span>Pro</span></h1>
-        <p class="demo-splash-subtitle">Multi-Channel Web Audio DSP • 320 kbps High-Fidelity • WebGL 3D Shaders</p>
+        <h1 class="demo-splash-title">Binaural Labs Pro</h1>
+        <p class="demo-splash-subtitle">Web Audio DSP Multi-Canal • Alta Fidelidade</p>
       </div>
 
-      <!-- Highlights Grid -->
-      <div class="demo-features-grid">
-        <div class="demo-feat-item">
-          <i class="fa-solid fa-bolt-lightning"></i>
-          <div>
-            <strong>Web Audio DSP</strong>
-            <span>Gain & DynamicsCompressor</span>
-          </div>
-        </div>
-        <div class="demo-feat-item">
-          <i class="fa-solid fa-layer-group"></i>
-          <div>
-            <strong>6 Canais Paralelos</strong>
-            <span>Mixagem estéreo em tempo real</span>
-          </div>
-        </div>
-        <div class="demo-feat-item">
-          <i class="fa-solid fa-gauge-high"></i>
-          <div>
-            <strong>0.5x até 5.0x</strong>
-            <span>Time-stretch de alta precisão</span>
-          </div>
-        </div>
-        <div class="demo-feat-item">
-          <i class="fa-solid fa-compact-disc"></i>
-          <div>
-            <strong>320 kbps MP3</strong>
-            <span>Offline IndexedDB Ready</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Barra de Carregamento Dinâmica & Status -->
+      <!-- Barra de Carregamento Minimalista & Status -->
       <div class="demo-loader-block">
         <div class="demo-loader-status">
-          <span id="demo-loader-text"><i class="fa-solid fa-circle-notch fa-spin"></i> Inicializando motor Web Audio DSP...</span>
+          <span id="demo-loader-text">Inicializando motor Web Audio...</span>
           <span id="demo-loader-pct">0%</span>
         </div>
         <div class="demo-progress-track">
@@ -128,9 +94,7 @@
       <!-- Botão de Entrada Interativa -->
       <div class="demo-actions">
         <button id="btn-enter-demo" class="btn-enter-demo">
-          <i class="fa-solid fa-play"></i>
           <span>Entrar no Software Demo</span>
-          <small class="demo-auto-hint">(transição automática em 1.5s)</small>
         </button>
       </div>
     </div>

@@ -2216,11 +2216,11 @@ const DemoShowcase = {
       if (progressPct) progressPct.textContent = `${currentPct}%`;
 
       if (currentPct >= 30 && currentPct < 70 && progressText) {
-        progressText.innerHTML = '<i class="fa-solid fa-compact-disc fa-spin"></i> Sincronizando canais binaurais 320 kbps...';
+        progressText.textContent = 'Sincronizando canais de áudio...';
       } else if (currentPct >= 70 && currentPct < 100 && progressText) {
-        progressText.innerHTML = '<i class="fa-solid fa-sliders"></i> Calibrando Web Audio DSP & Limitadores...';
+        progressText.textContent = 'Calibrando DSP e filtros...';
       } else if (currentPct >= 100 && progressText) {
-        progressText.innerHTML = '<i class="fa-solid fa-circle-check" style="color: #30D158;"></i> Sistema pronto para audição!';
+        progressText.textContent = 'Sistema pronto';
         clearInterval(this.progressInterval);
       }
     }, 110);
@@ -2306,7 +2306,7 @@ const DemoShowcase = {
       const progressText = document.getElementById('demo-loader-text');
       if (progressFill) progressFill.style.width = '0%';
       if (progressPct) progressPct.textContent = '0%';
-      if (progressText) progressText.innerHTML = '<i class="fa-solid fa-bolt"></i> Reiniciando demonstração...';
+      if (progressText) progressText.textContent = 'Reiniciando demonstração...';
 
       this.init();
     }
