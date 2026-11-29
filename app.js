@@ -629,13 +629,32 @@ function initAudioEngine(shouldResume = false) {
     window.disconnectAudioAnalyser = function() {};
     window.reconnectAudioAnalyser = function() {};
     
+    window.audioCtx = audioCtx;
+    window.initAudioEngine = initAudioEngine;
+
     drawVisualizer();
   }
   
   if (shouldResume) {
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
     syncAudioContextState(true);
   }
 }
+
+// Desbloqueio universal do Web Audio DSP no primeiro gesto do usuário
+const unlockAudioContextOnGesture = () => {
+  try {
+    if (!audioCtx) initAudioEngine(false);
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+  } catch (e) {}
+};
+['click', 'touchstart', 'keydown'].forEach(evt => {
+  document.addEventListener(evt, unlockAudioContextOnGesture, { passive: true, once: true });
+});
 
 function connectTrackToWebAudio(trackId, audioElement) {
   initAudioEngine(false);
@@ -2236,6 +2255,9 @@ const DemoShowcase = {
       enterBtn.addEventListener('click', (e) => {
         e.preventDefault();
         clearTimeout(this.timer);
+        try {
+          initAudioEngine(true);
+        } catch (err) {}
         this.triggerEntrance();
       });
     }
