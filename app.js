@@ -242,6 +242,9 @@ let lastBridgeState = { playing: null, title: null, posSec: -1, durSec: null };
 
 const PlaybackMemorySystem = {
   _tracks: [],
+  _positions: {},
+  _volumes: {},
+  _boosts: {},
 
   init() {
     try {
@@ -254,15 +257,22 @@ const PlaybackMemorySystem = {
           } else {
             this._tracks = parsed;
           }
+        } else if (parsed && typeof parsed === 'object') {
+          const trackList = Array.isArray(parsed.tracks) ? parsed.tracks : [];
+          if (tracksData && tracksData.length > 0) {
+            this._tracks = trackList.filter(id => tracksData.some(t => t.id === id));
+          } else {
+            this._tracks = trackList;
+          }
+          this._positions = (parsed.positions && typeof parsed.positions === 'object') ? parsed.positions : {};
+          this._volumes = (parsed.volumes && typeof parsed.volumes === 'object') ? parsed.volumes : {};
+          this._boosts = (parsed.boosts && typeof parsed.boosts === 'object') ? parsed.boosts : {};
         }
       }
     } catch (e) {
       console.warn("⚠️ [PlaybackMemory] Erro ao carregar memória:", e);
     }
 
-    if ((!this._tracks || this._tracks.length === 0) && tracksData && tracksData.length > 0) {
-      this._tracks = [tracksData[0].id];
-    }
     this.updateUI();
   },
 
@@ -270,61 +280,124 @@ const PlaybackMemorySystem = {
     if (this._tracks && this._tracks.length > 0) {
       if (tracksData && tracksData.length > 0) {
         const valid = this._tracks.filter(id => tracksData.some(t => t.id === id));
-        if (valid.length > 0) return [...valid];
-      } else {
-        return [...this._tracks];
+        return [...valid];
       }
+      return [...this._tracks];
     }
-    return (tracksData && tracksData.length > 0) ? [tracksData[0].id] : [];
+    return [];
   },
 
-  saveActiveTracks(ids) {
-    if (!Array.isArray(ids) || ids.length === 0) return;
-    
-    // Filtra IDs válidos existentes em tracksData se disponível
+  getTrackState(trackId) {
+    return {
+      position: (this._positions && typeof this._positions[trackId] === 'number') ? this._positions[trackId] : 0,
+      volume: (this._volumes && typeof this._volumes[trackId] === 'number') ? this._volumes[trackId] : 1.0,
+      boost: (this._boosts && typeof this._boosts[trackId] === 'object') ? this._boosts[trackId] : null
+    };
+  },
+
+  updateTrackSnapshot(trackId, snapshot = {}) {
+    if (!trackId) return;
+    if (typeof snapshot.position === 'number' && !isNaN(snapshot.position) && snapshot.position >= 0) {
+      this._positions[trackId] = snapshot.position;
+    }
+    if (typeof snapshot.volume === 'number' && !isNaN(snapshot.volume)) {
+      this._volumes[trackId] = snapshot.volume;
+    }
+    if (typeof snapshot.boost === 'object' && snapshot.boost !== null) {
+      this._boosts[trackId] = snapshot.boost;
+    }
+    this._persist();
+  },
+
+  saveActiveTracks(ids, captureCurrentState = true) {
+    if (!Array.isArray(ids)) return;
+    if (ids.length === 0) return;
+
     const validIds = (tracksData && tracksData.length > 0)
       ? ids.filter(id => tracksData.some(t => t.id === id))
       : ids;
     if (validIds.length === 0) return;
 
-    // Lista única preservando ordem
     const uniqueIds = Array.from(new Set(validIds));
-    
-    const hasChanged = uniqueIds.length !== this._tracks.length || 
-      uniqueIds.some((id, idx) => id !== this._tracks[idx]);
-
     this._tracks = [...uniqueIds];
 
+    if (captureCurrentState) {
+      uniqueIds.forEach(id => {
+        const audio = document.getElementById(`audio-${id}`);
+        const volSlider = document.getElementById(`volume-slider-${id}`);
+        const boostSlider = document.getElementById(`boost-slider-${id}`);
+        const boostToggle = document.getElementById(`btn-toggle-boost-${id}`);
+
+        if (audio && !isNaN(audio.currentTime) && audio.currentTime > 0) {
+          this._positions[id] = audio.currentTime;
+        }
+        if (volSlider) {
+          this._volumes[id] = parseFloat(volSlider.value) || 1.0;
+        }
+        if (boostSlider && boostToggle) {
+          this._boosts[id] = {
+            enabled: boostToggle.checked,
+            value: parseFloat(boostSlider.value) || 1.0
+          };
+        }
+      });
+    }
+
+    this._persist();
+    console.log("🧠 [PlaybackMemory] Faixas ativas gravadas na memória:", this._tracks, this._positions);
+    this.updateUI();
+  },
+
+  clearMemory() {
+    this._tracks = [];
+    this._positions = {};
+    this._volumes = {};
+    this._boosts = {};
     try {
-      localStorage.setItem(PLAYBACK_MEMORY_KEY, JSON.stringify(this._tracks));
+      localStorage.removeItem(PLAYBACK_MEMORY_KEY);
+    } catch(e) {}
+    this.updateUI();
+  },
+
+  _persist() {
+    try {
+      const payload = {
+        tracks: this._tracks,
+        positions: this._positions,
+        volumes: this._volumes,
+        boosts: this._boosts,
+        updatedAt: Date.now()
+      };
+      localStorage.setItem(PLAYBACK_MEMORY_KEY, JSON.stringify(payload));
     } catch (e) {
       console.warn("⚠️ [PlaybackMemory] Erro ao persistir memória:", e);
     }
-
-    if (hasChanged) {
-      console.log("🧠 [PlaybackMemory] Faixas ativas gravadas na memória:", this._tracks);
-    }
-    this.updateUI();
   },
 
   updateUI() {
     const memoryBadge = document.getElementById('badge-memory-count');
     const resumeBtn = document.getElementById('btn-play-all');
-    const count = this.getActiveTracks().length;
+    const activeTracks = this.getActiveTracks();
+    const count = activeTracks.length;
 
     if (memoryBadge) {
       if (count > 0) {
         memoryBadge.style.display = 'inline-flex';
         memoryBadge.innerHTML = `<i class="fa-solid fa-brain" style="font-size: 10px; margin-right: 4px;"></i> Memória: ${count}`;
+        memoryBadge.setAttribute('title', `${count} faixa(s) salva(s) na memória: ${activeTracks.join(', ')}`);
       } else {
         memoryBadge.style.display = 'none';
       }
     }
 
     if (resumeBtn) {
-      resumeBtn.setAttribute('title', count > 0 
-        ? `Retomar ${count} faixa(s) em memória (Resume)` 
-        : 'Retomar Reprodução (Resume)');
+      if (count > 0) {
+        resumeBtn.innerHTML = '<i class="fa-solid fa-play"></i> Resume';
+        resumeBtn.setAttribute('title', `Retomar ${count} faixa(s) em memória (Resume)`);
+      } else {
+        resumeBtn.innerHTML = '<i class="fa-solid fa-play"></i> Tocar Todas';
+        resumeBtn.setAttribute('title', 'Tocar Todas as Frequências');
+      }
     }
   }
 };
@@ -351,6 +424,21 @@ function openDB() {
     request.onsuccess = (e) => resolve(e.target.result);
     request.onerror = (e) => reject(e.target.error);
   });
+}
+
+async function hasCachedAudio(trackId) {
+  try {
+    const db = await openDB();
+    return new Promise((resolve) => {
+      const transaction = db.transaction(STORE_NAME, "readonly");
+      const store = transaction.objectStore(STORE_NAME);
+      const request = store.count(trackId);
+      request.onsuccess = () => resolve((request.result || 0) > 0);
+      request.onerror = () => resolve(false);
+    });
+  } catch (e) {
+    return false;
+  }
 }
 
 async function getCachedAudio(trackId) {
@@ -410,6 +498,11 @@ function renderTracks(tracks) {
     const safeSize = escapeHtml(track.size || 'HQ');
     const safeFile = escapeHtml(track.file);
 
+    const savedState = PlaybackMemorySystem.getTrackState(track.id);
+    const initialVol = (savedState && typeof savedState.volume === 'number') ? savedState.volume : 1.0;
+    const isBoostOn = !!(savedState && savedState.boost && savedState.boost.enabled);
+    const initialBoost = (savedState && savedState.boost && typeof savedState.boost.value === 'number') ? savedState.boost.value : 1.0;
+
     const card = document.createElement('div');
     const isFeatured = track.order === 1;
     card.className = isFeatured ? "track-card glass-panel master-highlight-card" : "track-card glass-panel";
@@ -438,8 +531,8 @@ function renderTracks(tracks) {
       <div class="track-controls">
         <!-- Controle de Volume -->
         <div class="control-row">
-          <span class="label"><i class="fa-solid fa-volume-low"></i> Volume: <strong id="volume-val-${safeId}">100%</strong></span>
-          <input type="range" id="volume-slider-${safeId}" min="0.0" max="1.0" step="0.05" value="1.0" class="styled-slider track-volume-slider">
+          <span class="label"><i class="fa-solid fa-volume-low"></i> Volume: <strong id="volume-val-${safeId}">${Math.round(initialVol * 100)}%</strong></span>
+          <input type="range" id="volume-slider-${safeId}" min="0.0" max="1.0" step="0.05" value="${initialVol}" class="styled-slider track-volume-slider">
         </div>
 
         <!-- Controle de Velocidade -->
@@ -456,13 +549,13 @@ function renderTracks(tracks) {
               <span>Amplificar Som Natural</span>
             </div>
             <label class="switch">
-              <input type="checkbox" id="btn-toggle-boost-${safeId}" class="track-boost-toggle">
+              <input type="checkbox" id="btn-toggle-boost-${safeId}" class="track-boost-toggle" ${isBoostOn ? 'checked' : ''}>
               <span class="slider-round"></span>
             </label>
           </div>
-          <div class="track-amp-slider-container disabled" id="amp-slider-wrapper-${safeId}">
-            <span class="slider-label">Ganho Extra: <strong id="boost-val-${safeId}">1.0x</strong></span>
-            <input type="range" id="boost-slider-${safeId}" min="1.0" max="4.0" step="0.1" value="1.0" class="styled-slider track-boost-slider" disabled>
+          <div class="track-amp-slider-container ${isBoostOn ? '' : 'disabled'}" id="amp-slider-wrapper-${safeId}">
+            <span class="slider-label">Ganho Extra: <strong id="boost-val-${safeId}">${initialBoost.toFixed(1)}x</strong></span>
+            <input type="range" id="boost-slider-${safeId}" min="1.0" max="4.0" step="0.1" value="${initialBoost}" class="styled-slider track-boost-slider" ${isBoostOn ? '' : 'disabled'}>
           </div>
         </div>
 
@@ -587,6 +680,45 @@ function setOrQueueCachedAudioSrc(trackId, audio, blob) {
         } catch (e) {}
       }, { once: true });
     }
+  }
+}
+
+async function ensureTrackCachedSource(trackId, audio) {
+  if (!audio || (audio.src && audio.src.startsWith('blob:'))) return;
+  const isCached = await hasCachedAudio(trackId);
+  if (isCached) {
+    const cachedBlob = await getCachedAudio(trackId);
+    if (cachedBlob) {
+      setOrQueueCachedAudioSrc(trackId, audio, cachedBlob);
+    }
+  }
+}
+
+function safePlayTrack(audio) {
+  if (!audio) return Promise.resolve();
+  try {
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      return playPromise.catch(err => {
+        if (err && err.name === 'AbortError') {
+          return new Promise((resolve, reject) => {
+            const onCanPlay = () => {
+              audio.removeEventListener('canplay', onCanPlay);
+              audio.play().then(resolve).catch(reject);
+            };
+            audio.addEventListener('canplay', onCanPlay, { once: true });
+            setTimeout(() => {
+              audio.removeEventListener('canplay', onCanPlay);
+              audio.play().then(resolve).catch(reject);
+            }, 300);
+          });
+        }
+        throw err;
+      });
+    }
+    return Promise.resolve();
+  } catch (err) {
+    return Promise.reject(err);
   }
 }
 
@@ -731,6 +863,7 @@ function setupTrackEventListeners() {
         if (!isActiveOrPending) {
           connectTrackToWebAudio(trackId, audio);
           applyPendingCachedSrcIfIdle(trackId, audio);
+          ensureTrackCachedSource(trackId, audio);
 
           trackDesiredPlaying.set(trackId, true);
           const trackToken = nextTrackToken(trackId);
@@ -748,7 +881,7 @@ function setupTrackEventListeners() {
           playBtn.setAttribute('data-action', 'pause');
           if (card) card.classList.add('playing');
 
-          audio.play().then(() => {
+          safePlayTrack(audio).then(() => {
             if (!trackDesiredPlaying.get(trackId)) {
               try { audio.pause(); } catch (e) {}
               if (volNode && audioCtx) volNode.gain.setValueAtTime(0, audioCtx.currentTime);
@@ -776,6 +909,12 @@ function setupTrackEventListeners() {
           // 🛑 PAUSA IMEDIATA E DETERMINÍSTICA DO TRACK
           trackDesiredPlaying.set(trackId, false);
           nextTrackToken(trackId);
+
+          if (audio && !isNaN(audio.currentTime) && audio.currentTime > 0) {
+            PlaybackMemorySystem.updateTrackSnapshot(trackId, {
+              position: audio.currentTime
+            });
+          }
 
           try { audio.pause(); } catch (e) {}
 
@@ -826,6 +965,11 @@ function setupTrackEventListeners() {
         if (activeResumeBatchToken === 0) updateOverallStatus(true);
       });
       audio.addEventListener('pause', () => {
+        if (audio && !isNaN(audio.currentTime) && audio.currentTime > 0) {
+          PlaybackMemorySystem.updateTrackSnapshot(trackId, {
+            position: audio.currentTime
+          });
+        }
         if (!audio.paused) return;
         handleTrackStoppedState(trackId, playBtn, card);
       });
@@ -849,6 +993,7 @@ function setupTrackEventListeners() {
         } else if (audio) {
           audio.volume = val * masterVolume;
         }
+        PlaybackMemorySystem.updateTrackSnapshot(trackId, { volume: val });
       });
     }
 
@@ -879,6 +1024,9 @@ function setupTrackEventListeners() {
           const targetGain = isEnabled && boostSlider ? parseFloat(boostSlider.value) : 1.0;
           boostNode.gain.setValueAtTime(targetGain, audioCtx.currentTime);
         }
+        PlaybackMemorySystem.updateTrackSnapshot(trackId, {
+          boost: { enabled: isEnabled, value: boostSlider ? parseFloat(boostSlider.value) : 1.0 }
+        });
       });
     }
 
@@ -890,6 +1038,9 @@ function setupTrackEventListeners() {
         if (boostNode && audioCtx && boostToggle && boostToggle.checked) {
           boostNode.gain.setValueAtTime(val, audioCtx.currentTime);
         }
+        PlaybackMemorySystem.updateTrackSnapshot(trackId, {
+          boost: { enabled: boostToggle ? boostToggle.checked : false, value: val }
+        });
       });
     }
 
@@ -936,14 +1087,19 @@ function setupTrackEventListeners() {
       const audio = document.getElementById(`audio-${track.id}`);
       if ((audio && !audio.paused && !audio.ended) || trackDesiredPlaying.get(track.id)) {
         activeBeforePause.push(track.id);
+        if (audio && !isNaN(audio.currentTime) && audio.currentTime > 0) {
+          PlaybackMemorySystem.updateTrackSnapshot(track.id, {
+            position: audio.currentTime
+          });
+        }
       }
       trackDesiredPlaying.set(track.id, false);
       nextTrackToken(track.id);
     });
 
-    // 2. Se havia faixas ativas, salva o conjunto completo na memória
+    // 2. Se havia faixas ativas, salva o conjunto completo na memória com posições e volumes atuais
     if (preserveMemory && activeBeforePause.length > 0) {
-      PlaybackMemorySystem.saveActiveTracks(activeBeforePause);
+      PlaybackMemorySystem.saveActiveTracks(activeBeforePause, true);
     }
 
     // 3. Silenciar imediatamente todos os nós de ganho do Web Audio API (corte de sinal instantâneo)
@@ -996,9 +1152,14 @@ function setupTrackEventListeners() {
     initAudioEngine(false);
     syncAudioContextState(true);
 
-    const toPlay = (specificTrackIds && specificTrackIds.length > 0)
+    let toPlay = (specificTrackIds && specificTrackIds.length > 0)
       ? [...specificTrackIds]
       : PlaybackMemorySystem.getActiveTracks();
+
+    // Se não havia faixas em memória (abertura inicial do app), toca a primeira por padrão
+    if ((!toPlay || toPlay.length === 0) && tracksData && tracksData.length > 0) {
+      toPlay = [tracksData[0].id];
+    }
 
     console.log("▶️ [Binaural Pro] Retomando faixas da memória (Resume):", toPlay);
 
@@ -1014,7 +1175,7 @@ function setupTrackEventListeners() {
     }
 
     // Preservar o lote alvo completo na memória
-    PlaybackMemorySystem.saveActiveTracks(toPlay);
+    PlaybackMemorySystem.saveActiveTracks(toPlay, true);
 
     const playPromises = [];
 
@@ -1027,16 +1188,64 @@ function setupTrackEventListeners() {
       if (audio) {
         connectTrackToWebAudio(track.id, audio);
         applyPendingCachedSrcIfIdle(track.id, audio);
+        ensureTrackCachedSource(track.id, audio);
+
+        // Restaurar estado persistido da memória (minutagem, volume e booster)
+        const savedState = PlaybackMemorySystem.getTrackState(track.id);
+        if (savedState) {
+          if (typeof savedState.position === 'number' && savedState.position > 0) {
+            try {
+              if (audio.duration && savedState.position < audio.duration) {
+                audio.currentTime = savedState.position;
+              } else if (!audio.duration) {
+                audio.currentTime = savedState.position;
+              }
+            } catch(e) {}
+          }
+          if (typeof savedState.volume === 'number') {
+            const volSlider = document.getElementById(`volume-slider-${track.id}`);
+            const volVal = document.getElementById(`volume-val-${track.id}`);
+            if (volSlider) {
+              volSlider.value = savedState.volume;
+              if (volVal) volVal.textContent = `${Math.round(savedState.volume * 100)}%`;
+            }
+          }
+          if (savedState.boost && typeof savedState.boost === 'object') {
+            const boostSlider = document.getElementById(`boost-slider-${track.id}`);
+            const boostToggle = document.getElementById(`btn-toggle-boost-${track.id}`);
+            const boostVal = document.getElementById(`boost-val-${track.id}`);
+            const ampSliderWrapper = document.getElementById(`amp-slider-wrapper-${track.id}`);
+            if (boostToggle) boostToggle.checked = !!savedState.boost.enabled;
+            if (boostSlider && typeof savedState.boost.value === 'number') {
+              boostSlider.value = savedState.boost.value;
+              if (boostVal) boostVal.textContent = `${savedState.boost.value.toFixed(1)}x`;
+            }
+            if (ampSliderWrapper) {
+              if (savedState.boost.enabled) ampSliderWrapper.classList.remove('disabled');
+              else ampSliderWrapper.classList.add('disabled');
+            }
+          }
+        }
 
         trackDesiredPlaying.set(track.id, true);
         const trackToken = nextTrackToken(track.id);
 
         // Restaura volume individual no Web Audio
         const volSlider = document.getElementById(`volume-slider-${track.id}`);
-        const trackVol = volSlider ? parseFloat(volSlider.value) : 1.0;
+        const trackVol = volSlider ? parseFloat(volSlider.value) : (savedState && typeof savedState.volume === 'number' ? savedState.volume : 1.0);
         const volNode = trackVolumeNodesMap.get(track.id);
         if (volNode && audioCtx) {
           volNode.gain.setValueAtTime(trackVol, audioCtx.currentTime);
+        }
+
+        // Restaura booster no Web Audio
+        const boostSlider = document.getElementById(`boost-slider-${track.id}`);
+        const boostToggle = document.getElementById(`btn-toggle-boost-${track.id}`);
+        const isBoostOn = boostToggle ? boostToggle.checked : false;
+        const trackBoost = (isBoostOn && boostSlider) ? parseFloat(boostSlider.value) : 1.0;
+        const boostNode = trackBoostNodesMap.get(track.id);
+        if (boostNode && audioCtx) {
+          boostNode.gain.setValueAtTime(trackBoost, audioCtx.currentTime);
         }
 
         if (playBtn) {
@@ -1046,7 +1255,7 @@ function setupTrackEventListeners() {
         if (card) card.classList.add('playing');
 
         if (audio.paused) {
-          const p = audio.play().then(() => {
+          const p = safePlayTrack(audio).then(() => {
             if (!trackDesiredPlaying.get(track.id)) {
               try { audio.pause(); } catch (e) {}
               if (volNode && audioCtx) volNode.gain.setValueAtTime(0, audioCtx.currentTime);
@@ -1249,12 +1458,17 @@ function updateOverallStatus(allowMemorySave = true, forceBridgeSync = false) {
         firstActiveTrack = track.title;
         activeAudioEl = audio;
       }
+      if (!isNaN(audio.currentTime) && audio.currentTime > 0) {
+        PlaybackMemorySystem.updateTrackSnapshot(track.id, {
+          position: audio.currentTime
+        });
+      }
     }
   });
 
   // APENAS salva faixas ativas se NÃO estiver no meio de uma transição em lote
   if (allowMemorySave && activeResumeBatchToken === 0 && currentActiveIds.length > 0) {
-    PlaybackMemorySystem.saveActiveTracks(currentActiveIds);
+    PlaybackMemorySystem.saveActiveTracks(currentActiveIds, true);
   }
   
   if (badgePlayingCount) badgePlayingCount.textContent = `${activeCount} Ativos`;
@@ -1655,18 +1869,24 @@ function setupSoundMasterWidget() {
 // --------------------------------------------------------------------------
 async function checkAllCachesAndStartDownloads() {
   for (const track of tracksData) {
-    const cachedBlob = await getCachedAudio(track.id);
+    const isCached = await hasCachedAudio(track.id);
     const downloadBtn = document.getElementById(`btn-download-${track.id}`);
     const downloadText = document.getElementById(`download-text-${track.id}`);
     const audio = document.getElementById(`audio-${track.id}`);
     
-    if (cachedBlob) {
+    if (isCached) {
       if (downloadBtn) {
         downloadBtn.classList.add('cached');
         if (downloadText) downloadText.innerHTML = '<i class="fa-solid fa-circle-check"></i> Salvo Offline';
       }
-      if (audio) {
-        setOrQueueCachedAudioSrc(track.id, audio, cachedBlob);
+      // Injeta blob em cache para faixas ativas em memória ou primeira faixa sem sobrecarregar a memória RAM
+      const activeIds = PlaybackMemorySystem.getActiveTracks();
+      const shouldPreloadBlob = activeIds.includes(track.id) || track.id === tracksData[0].id;
+      if (audio && shouldPreloadBlob && !audio.src.startsWith('blob:')) {
+        const cachedBlob = await getCachedAudio(track.id);
+        if (cachedBlob) {
+          setOrQueueCachedAudioSrc(track.id, audio, cachedBlob);
+        }
       }
     } else {
       downloadQueue.push(track);
@@ -2189,9 +2409,9 @@ function unlockAppWithTracks(tracks) {
   if (appMain) appMain.classList.remove('authenticated-hidden');
   if (bgSlideshow) bgSlideshow.classList.remove('authenticated-hidden');
   
+  PlaybackMemorySystem.init();
   renderTracks(tracksData);
   setupTrackEventListeners();
-  PlaybackMemorySystem.init();
   setupMasterVolumeControls();
   setupMasterBoostControls();
   setupSoundMasterWidget();
@@ -2435,4 +2655,17 @@ document.addEventListener('DOMContentLoaded', () => {
       window.handleMediaAction('prev');
     }
   };
+});
+
+
+// Persistência determinística ao fechar ou recarregar a aba
+window.addEventListener('beforeunload', () => {
+  if (typeof PlaybackMemorySystem !== 'undefined' && tracksData) {
+    tracksData.forEach(t => {
+      const a = document.getElementById(`audio-${t.id}`);
+      if (a && !isNaN(a.currentTime) && a.currentTime > 0) {
+        PlaybackMemorySystem.updateTrackSnapshot(t.id, { position: a.currentTime });
+      }
+    });
+  }
 });

@@ -1,8 +1,8 @@
 {
   "app.js": {
-    "mtime": 1795983629.28766,
-    "seen": 1795983938.939488,
-    "ast_hash": "9864087deba85c0ded576182f85b9ce5",
+    "mtime": 1796050762.8385887,
+    "seen": 1796050787.1142569,
+    "ast_hash": "a5dd102fc081eb5f1537b789aea3deba",
     "semantic_hash": ""
   },
   "js/ogl.js": {
@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1795981440.742447,
-    "seen": 1795981508.93606,
-    "ast_hash": "cecaa196dc4dc9f7619a048ee2119e16",
+    "mtime": 1796050762.83939,
+    "seen": 1796050787.11427,
+    "ast_hash": "f1d2d2b86a377158ca3969370989d5a2",
     "semantic_hash": ""
   },
   "apple-touch-icon.png": {
