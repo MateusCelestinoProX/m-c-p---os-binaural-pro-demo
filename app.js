@@ -1439,7 +1439,6 @@ function setupDesktopKeyboardNavigation() {
     const deck = document.getElementById('player-deck');
     if (!deck) return [];
     const selector = [
-      '#btn-replay-demo-intro',
       '#btn-play-all',
       '#btn-pause-all',
       '#btn-master-mute',
@@ -1717,8 +1716,7 @@ function setupDesktopKeyboardNavigation() {
           || document.getElementById('btn-open-settings-footer');
       }
       if (dir === 'up') {
-        return pickBestSpatial(curEl, masterCandidates, 'up')
-          || document.getElementById('btn-replay-demo-intro');
+        return pickBestSpatial(curEl, masterCandidates, 'up');
       }
       if (dir === 'left') {
         return pickBestSpatial(curEl, masterCandidates, 'left');
@@ -4029,6 +4027,7 @@ function unlockAppWithTracks(tracks) {
 // 12. DEMO SHOWCASE CONTROLLER & ANIMAÇÃO SUAVE DE ENTRADA
 // --------------------------------------------------------------------------
 const DemoShowcase = {
+  hasInitialized: false,
   isTransitioned: false,
   timer: null,
   progressInterval: null,
@@ -4036,12 +4035,14 @@ const DemoShowcase = {
   _keyBound: false,
 
   init() {
+    if (this.hasInitialized || this.isTransitioned) return;
+    this.hasInitialized = true;
+
     const splash = document.getElementById('demo-splash-screen');
     const enterBtn = document.getElementById('btn-enter-demo');
     const progressFill = document.getElementById('demo-progress-fill');
     const progressText = document.getElementById('demo-loader-text');
     const progressPct = document.getElementById('demo-loader-pct');
-    const replayBtn = document.getElementById('btn-replay-demo-intro');
 
     if (!splash) return;
 
@@ -4082,14 +4083,6 @@ const DemoShowcase = {
       });
     }
 
-    if (replayBtn && !replayBtn._demoBound) {
-      replayBtn._demoBound = true;
-      replayBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        this.replay();
-      });
-    }
-
     if (!this._keyBound) {
       this._keyBound = true;
       window.addEventListener('keydown', (e) => {
@@ -4126,31 +4119,6 @@ const DemoShowcase = {
       cards.forEach((card, idx) => {
         card.style.setProperty('--card-idx', idx);
       });
-    }
-  },
-
-  replay() {
-    this.isTransitioned = false;
-    clearTimeout(this.timer);
-    if (this.hideTimeout) clearTimeout(this.hideTimeout);
-    if (this.progressInterval) clearInterval(this.progressInterval);
-
-    const splash = document.getElementById('demo-splash-screen');
-    const appMain = document.getElementById('app-main');
-    if (splash && appMain) {
-      splash.style.display = 'flex';
-      splash.classList.remove('dismissing');
-      appMain.classList.remove('demo-animated-entrance');
-      appMain.classList.add('demo-hidden');
-
-      const progressFill = document.getElementById('demo-progress-fill');
-      const progressPct = document.getElementById('demo-loader-pct');
-      const progressText = document.getElementById('demo-loader-text');
-      if (progressFill) progressFill.style.width = '0%';
-      if (progressPct) progressPct.textContent = '0%';
-      if (progressText) progressText.textContent = 'Reiniciando demonstração...';
-
-      this.init();
     }
   }
 };
