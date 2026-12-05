@@ -113,7 +113,7 @@
     <video id="bg-video-1" class="bg-video-layer active" muted playsinline webkit-playsinline disablePictureInPicture disableremoteplayback x5-playsinline controlslist="nodownload noplaybackrate nofullscreen" style="pointer-events: none !important;"></video>
     <video id="bg-video-2" class="bg-video-layer" muted playsinline webkit-playsinline disablePictureInPicture disableremoteplayback x5-playsinline controlslist="nodownload noplaybackrate nofullscreen" style="pointer-events: none !important;"></video>
     <div id="bg-webgl-container"></div>
-    <div class="bg-overlay"></div>
+    <div class="bg-overlay" id="bg-overlay"></div>
   </div>
 
   <!-- Container Principal -->
@@ -314,79 +314,141 @@
     </section>
   </main>
 
-  <!-- Modal de Configurações de Fundo do MCP OS -->
+  <!-- Modal de Configurações de Fundo do MCP OS (Super Minimalist Shaders & Backgrounds) -->
   <div id="settings-modal" class="settings-modal">
     <div class="modal-backdrop" id="settings-backdrop"></div>
-    <div class="modal-panel">
-      <button class="modal-close" id="settings-close">✕</button>
-      <h2>⚙️ Fundo Dinâmico</h2>
-      <p class="modal-subtitle">Escolha a atmosfera visual para a sua sessão binaural</p>
-      
-      <div class="setting-group">
-        <label class="setting-label"><i class="fa-solid fa-images"></i> Galeria ou Shader WebGL</label>
-        <select class="setting-select" id="gallery-select">
-          <option value="random">🎲 Aleatório (Sorteio a cada reload)</option>
-          <option value="soft">💿 Minimal Dark Glass</option>
-          <option value="red">🔴 Crimson Cyber</option>
-          <option value="nature">🌿 Zen Nature</option>
-          <option value="space">🌌 Deep Cosmos</option>
-                    <optgroup label="✨ Shaders WebGL Animados">
-            <option value="galaxybits">✨ Todos os 37 Shaders (Rotativo)</option>
-            <option value="softaurora">🌌 Soft Aurora</option>
-            <option value="particles">🟣 Particles OGL 3D</option>
-            <option value="ghostfibers">🌌 Ghost Fibers</option>
-            <option value="plasmawave">🌊 Plasma Wave</option>
-            <option value="strands">✨ Strands Ethereal</option>
-            <option value="siderays">⚡ Side Rays</option>
-            <option value="beams">💡 Beams 3D</option>
-            <option value="floatinglines">〰️ Floating Lines</option>
-            <option value="silk">🧣 Silk Cloth</option>
-            <option value="radar">🎯 Tactical Radar</option>
-            <option value="ripplegrid">🌐 Ripple Grid</option>
-            <option value="pixelblast">🔲 Pixel Blast</option>
-            <option value="magicrings">💍 Magic Rings</option>
-            <option value="gridscan">📐 Grid Scan</option>
-            <option value="liquidchrome">🪞 Liquid Chrome</option>
-            <option value="linewaves">〰️ Line Waves</option>
-            <option value="ferrofluid">🧲 Ferrofluid</option>
-            <option value="dither">👾 Dither Wave</option>
-            <option value="darkveil">🌑 Dark Veil</option>
-            <option value="webthreads">🕸️ Web Threads</option>
-            <option value="topography">🗺️ Topography</option>
-            <option value="balatro">🃏 Balatro Vortex</option>
-            <option value="faultyterminal">📺 Faulty Terminal</option>
-            <option value="morphslider">🔀 Morph Slider</option>
-            <option value="antigravity">🛸 Antigravity</option>
-            <option value="aurora">🌈 Aurora Borealis</option>
-            <option value="letterglitch">🔤 Letter Glitch</option>
-            <option value="plasma">🔮 Sine Plasma</option>
-            <option value="liquidether">💧 Liquid Ether</option>
-            <option value="orb">🔮 Energy Orb</option>
-            <option value="prism">💎 Prism Refraction</option>
-            <option value="prismaticburst">💥 Prismatic Burst</option>
-            <option value="lightning">⚡ Lightning Arc</option>
-            <option value="evileye">👁️ Evil Eye</option>
-            <option value="lighttunnel">🚀 Light Tunnel</option>
-            <option value="ancidsquares">🟩 Acid Squares</option>
-            <option value="moltenmetal">🌋 Molten Metal</option>
-          </optgroup>
-        </select>
-        
-        <button type="button" id="randomize-bg-btn" class="btn-subaction">
-          <i class="fa-solid fa-shuffle"></i> Sortear Novo Background Agora
+    <div class="modal-panel bg-selector-panel">
+      <div class="bg-panel-header">
+        <div class="bg-panel-title-wrap">
+          <span class="bg-panel-badge"><i class="fa-solid fa-sparkles"></i> Atmosfera Visual</span>
+          <h2 class="bg-panel-title">Shaders &amp; Backgrounds</h2>
+        </div>
+        <button class="modal-close bg-panel-close" id="settings-close" aria-label="Fechar painel">
+          <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <div class="setting-group">
-        <label class="setting-label" id="speed-label">
-          ⏱️ Tempo de Troca: <span id="speed-val-display" class="speed-highlight">10</span>s
-        </label>
-        <div class="slider-range-box">
-          <span class="range-min">5s</span>
-          <input type="range" id="custom-speed-slider" min="5" max="200" value="10" step="1" class="speed-range-input">
-          <span class="range-max">200s</span>
-        </div>
+      <!-- Abas Minimalistas -->
+      <div class="bg-category-tabs" role="tablist">
+        <button type="button" class="bg-tab-btn active" data-tab="shaders" role="tab" aria-selected="true">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Shaders <span class="bg-tab-count">38</span>
+        </button>
+        <button type="button" class="bg-tab-btn" data-tab="galleries" role="tab" aria-selected="false">
+          <i class="fa-solid fa-images"></i> Galerias <span class="bg-tab-count">4</span>
+        </button>
+        <button type="button" class="bg-tab-btn" data-tab="modes" role="tab" aria-selected="false">
+          <i class="fa-solid fa-shuffle"></i> Modos <span class="bg-tab-count">1</span>
+        </button>
       </div>
+
+      <!-- Busca Instantânea -->
+      <div class="bg-filter-bar">
+        <i class="fa-solid fa-magnifying-glass bg-search-icon"></i>
+        <input type="text" id="bg-search-input" class="bg-search-input" placeholder="Filtrar shader ou tema..." autocomplete="off">
+        <button type="button" id="bg-search-clear" class="bg-search-clear" style="display: none;" aria-label="Limpar busca">✕</button>
+      </div>
+
+      <!-- Grade Minimalista de Cards (Populada via JS) -->
+      <div class="bg-grid-container" id="bg-grid-container">
+        <!-- Cards injetados dinamicamente por setupWallpaperControls() -->
+      </div>
+
+      <!-- Rodapé: Controles de Blur, Escurecimento, Velocidade e Shuffle -->
+      <div class="bg-panel-footer">
+        <div class="bg-controls-grid">
+          <!-- Desfoque (Blur) -->
+          <div class="bg-control-row">
+            <div class="bg-control-header">
+              <span class="bg-control-label"><i class="fa-solid fa-droplet"></i> Desfoque (Blur)</span>
+              <span class="bg-control-val"><strong id="blur-val-display" class="speed-highlight">0</strong>px</span>
+            </div>
+            <div class="slider-range-box">
+              <span class="range-min">0px</span>
+              <input type="range" id="custom-blur-slider" min="0" max="25" value="0" step="1" class="speed-range-input">
+              <span class="range-max">25px</span>
+            </div>
+          </div>
+
+          <!-- Escurecimento (Darkness / Dim) -->
+          <div class="bg-control-row">
+            <div class="bg-control-header">
+              <span class="bg-control-label"><i class="fa-solid fa-moon"></i> Escurecimento</span>
+              <span class="bg-control-val"><strong id="dim-val-display" class="speed-highlight">30</strong>%</span>
+            </div>
+            <div class="slider-range-box">
+              <span class="range-min">0%</span>
+              <input type="range" id="custom-dim-slider" min="0" max="90" value="30" step="1" class="speed-range-input">
+              <span class="range-max">90%</span>
+            </div>
+          </div>
+
+          <!-- Rotação Automática (Tempo de Troca) -->
+          <div class="bg-control-row">
+            <div class="bg-control-header">
+              <span class="bg-control-label"><i class="fa-solid fa-stopwatch"></i> Rotação Automática</span>
+              <span class="bg-control-val"><strong id="speed-val-display" class="speed-highlight">10</strong>s</span>
+            </div>
+            <div class="slider-range-box">
+              <span class="range-min">5s</span>
+              <input type="range" id="custom-speed-slider" min="5" max="200" value="10" step="1" class="speed-range-input">
+              <span class="range-max">200s</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="randomize-bg-btn" class="btn-minimal-shuffle">
+          <i class="fa-solid fa-shuffle"></i> Sortear Atmosfera Agora
+        </button>
+      </div>
+
+      <!-- Select oculto para compatibilidade reversa -->
+      <select class="setting-select" id="gallery-select" style="display: none !important;" aria-hidden="true">
+        <option value="random">🎲 Aleatório (Sorteio a cada reload)</option>
+        <option value="soft">💿 Minimal Dark Glass</option>
+        <option value="red">🔴 Crimson Cyber</option>
+        <option value="nature">🌿 Zen Nature</option>
+        <option value="space">🌌 Deep Cosmos</option>
+        <optgroup label="✨ Shaders WebGL Animados">
+          <option value="galaxybits">✨ Todos os 37 Shaders (Rotativo)</option>
+          <option value="softaurora">🌌 Soft Aurora</option>
+          <option value="particles">🟣 Particles OGL 3D</option>
+          <option value="ghostfibers">🌌 Ghost Fibers</option>
+          <option value="plasmawave">🌊 Plasma Wave</option>
+          <option value="strands">✨ Strands Ethereal</option>
+          <option value="siderays">⚡ Side Rays</option>
+          <option value="beams">💡 Beams 3D</option>
+          <option value="floatinglines">〰️ Floating Lines</option>
+          <option value="silk">🧣 Silk Cloth</option>
+          <option value="radar">🎯 Tactical Radar</option>
+          <option value="ripplegrid">🌐 Ripple Grid</option>
+          <option value="pixelblast">🔲 Pixel Blast</option>
+          <option value="magicrings">💍 Magic Rings</option>
+          <option value="gridscan">📐 Grid Scan</option>
+          <option value="liquidchrome">🪞 Liquid Chrome</option>
+          <option value="linewaves">〰️ Line Waves</option>
+          <option value="ferrofluid">🧲 Ferrofluid</option>
+          <option value="dither">👾 Dither Wave</option>
+          <option value="darkveil">🌑 Dark Veil</option>
+          <option value="webthreads">🕸️ Web Threads</option>
+          <option value="topography">🗺️ Topography</option>
+          <option value="balatro">🃏 Balatro Vortex</option>
+          <option value="faultyterminal">📺 Faulty Terminal</option>
+          <option value="morphslider">🔀 Morph Slider</option>
+          <option value="antigravity">🛸 Antigravity</option>
+          <option value="aurora">🌈 Aurora Borealis</option>
+          <option value="letterglitch">🔤 Letter Glitch</option>
+          <option value="plasma">🔮 Sine Plasma</option>
+          <option value="liquidether">💧 Liquid Ether</option>
+          <option value="orb">🔮 Energy Orb</option>
+          <option value="prism">💎 Prism Refraction</option>
+          <option value="prismaticburst">💥 Prismatic Burst</option>
+          <option value="lightning">⚡ Lightning Arc</option>
+          <option value="evileye">👁️ Evil Eye</option>
+          <option value="lighttunnel">🚀 Light Tunnel</option>
+          <option value="ancidsquares">🟩 Acid Squares</option>
+          <option value="moltenmetal">🌋 Molten Metal</option>
+        </optgroup>
+      </select>
     </div>
   </div>
 

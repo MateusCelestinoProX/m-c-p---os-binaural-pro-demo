@@ -180,6 +180,16 @@ if (wallpaperCategory === 'acidsquares') {
 let currentBgIndex = 0;
 let bgInterval = null;
 let bgSpeed = parseInt(localStorage.getItem('binaural_speed')) || 10000;
+let bgBlur = parseInt(localStorage.getItem('binaural_bg_blur')) || 0;
+if (isNaN(bgBlur) || bgBlur < 0 || bgBlur > 25) bgBlur = 0;
+let bgDim = parseInt(localStorage.getItem('binaural_bg_dim'));
+if (isNaN(bgDim) || bgDim < 0 || bgDim > 90) bgDim = 30;
+
+function applyBackgroundAtmosphere() {
+  document.documentElement.style.setProperty('--bg-blur', `${bgBlur}px`);
+  document.documentElement.style.setProperty('--bg-darkness', `${bgDim / 100}`);
+}
+applyBackgroundAtmosphere();
 let tracksData = [];
 
 // Web Audio API State
@@ -3539,27 +3549,261 @@ function setupWallpaperControls() {
   const gallerySelect = document.getElementById('gallery-select');
   const speedSlider = document.getElementById('custom-speed-slider');
   const speedDisplay = document.getElementById('speed-val-display');
+  const blurSlider = document.getElementById('custom-blur-slider');
+  const blurDisplay = document.getElementById('blur-val-display');
+  const dimSlider = document.getElementById('custom-dim-slider');
+  const dimDisplay = document.getElementById('dim-val-display');
   const randomizeBtn = document.getElementById('randomize-bg-btn');
 
+  const gridContainer = document.getElementById('bg-grid-container');
+  const tabButtons = document.querySelectorAll('.bg-tab-btn');
+  const searchInput = document.getElementById('bg-search-input');
+  const searchClear = document.getElementById('bg-search-clear');
+
+  // Catálogo completo categorizado de atmosferas visuais e shaders WebGL (Demo Edition)
+  const BG_ITEMS_CATALOG = [
+    // --- Modos Especiais ---
+    { id: 'random', name: 'Aleatório Inteligente', icon: '🎲', category: 'modes', desc: 'Sorteio contínuo a cada reload' },
+
+    // --- Galerias Fotográficas ---
+    { id: 'soft', name: 'Minimal Dark Glass', icon: '💿', category: 'galleries', desc: 'Estética minimalista escura' },
+    { id: 'red', name: 'Crimson Cyber', icon: '🔴', category: 'galleries', desc: 'Vibração rubra eletrizante' },
+    { id: 'nature', name: 'Zen Nature', icon: '🌿', category: 'galleries', desc: 'Natureza e serenidade' },
+    { id: 'space', name: 'Deep Cosmos', icon: '🌌', category: 'galleries', desc: 'Cosmos profundo e estelar' },
+
+    // --- Shaders WebGL Animados ---
+    { id: 'galaxybits', name: 'Todos os 37 Shaders', icon: '✨', category: 'shaders', desc: 'Rotação dinâmica contínua' },
+    { id: 'softaurora', name: 'Soft Aurora', icon: '🌌', category: 'shaders', desc: 'Gradientes etéreos boreais' },
+    { id: 'particles', name: 'Particles OGL 3D', icon: '🟣', category: 'shaders', desc: 'Enxame de partículas 3D' },
+    { id: 'ghostfibers', name: 'Ghost Fibers', icon: '🌌', category: 'shaders', desc: 'Fibras luminosas espectrais' },
+    { id: 'plasmawave', name: 'Plasma Wave', icon: '🌊', category: 'shaders', desc: 'Ondulação líquida de plasma' },
+    { id: 'strands', name: 'Strands Ethereal', icon: '✨', category: 'shaders', desc: 'Filamentos cósmicos' },
+    { id: 'siderays', name: 'Side Rays', icon: '⚡', category: 'shaders', desc: 'Raios angulares de luz' },
+    { id: 'beams', name: 'Beams 3D', icon: '💡', category: 'shaders', desc: 'Feixes volumétricos' },
+    { id: 'floatinglines', name: 'Floating Lines', icon: '〰️', category: 'shaders', desc: 'Linhas flutuantes sinuosas' },
+    { id: 'silk', name: 'Silk Cloth', icon: '🧣', category: 'shaders', desc: 'Tecido de seda ondulante' },
+    { id: 'radar', name: 'Tactical Radar', icon: '🎯', category: 'shaders', desc: 'Varredura tática de pulso' },
+    { id: 'ripplegrid', name: 'Ripple Grid', icon: '🌐', category: 'shaders', desc: 'Grade tridimensional com ondas' },
+    { id: 'pixelblast', name: 'Pixel Blast', icon: '🔲', category: 'shaders', desc: 'Explosões de micropixels' },
+    { id: 'magicrings', name: 'Magic Rings', icon: '💍', category: 'shaders', desc: 'Anéis místicos concêntricos' },
+    { id: 'gridscan', name: 'Grid Scan', icon: '📐', category: 'shaders', desc: 'Scanner cibernético' },
+    { id: 'liquidchrome', name: 'Liquid Chrome', icon: '🪞', category: 'shaders', desc: 'Mercúrio líquido reflexivo' },
+    { id: 'linewaves', name: 'Line Waves', icon: '〰️', category: 'shaders', desc: 'Ondas lineares harmônicas' },
+    { id: 'ferrofluid', name: 'Ferrofluid', icon: '🧲', category: 'shaders', desc: 'Fluido magnético pontiagudo' },
+    { id: 'dither', name: 'Dither Wave', icon: '👾', category: 'shaders', desc: 'Onda retro pontilhada' },
+    { id: 'darkveil', name: 'Dark Veil', icon: '🌑', category: 'shaders', desc: 'Véu de sombra cósmica' },
+    { id: 'webthreads', name: 'Web Threads', icon: '🕸️', category: 'shaders', desc: 'Teia de conexões neurais' },
+    { id: 'topography', name: 'Topography', icon: '🗺️', category: 'shaders', desc: 'Curvas de nível topográficas' },
+    { id: 'balatro', name: 'Balatro Vortex', icon: '🃏', category: 'shaders', desc: 'Vórtice psicodélico espiral' },
+    { id: 'faultyterminal', name: 'Faulty Terminal', icon: '📺', category: 'shaders', desc: 'CRT glitch retro-futurista' },
+    { id: 'morphslider', name: 'Morph Slider', icon: '🔀', category: 'shaders', desc: 'Transmutação de formas' },
+    { id: 'antigravity', name: 'Antigravity', icon: '🛸', category: 'shaders', desc: 'Distorção gravitacional' },
+    { id: 'aurora', name: 'Aurora Borealis', icon: '🌈', category: 'shaders', desc: 'Cortinas polares de luz' },
+    { id: 'letterglitch', name: 'Letter Glitch', icon: '🔤', category: 'shaders', desc: 'Chuva de glifos cibernéticos' },
+    { id: 'plasma', name: 'Sine Plasma', icon: '🔮', category: 'shaders', desc: 'Plasma senoidal clássico' },
+    { id: 'liquidether', name: 'Liquid Ether', icon: '💧', category: 'shaders', desc: 'Éter fluídico viscoso' },
+    { id: 'orb', name: 'Energy Orb', icon: '🔮', category: 'shaders', desc: 'Orbe de energia pulsante' },
+    { id: 'prism', name: 'Prism Refraction', icon: '💎', category: 'shaders', desc: 'Dispersão de luz espectral' },
+    { id: 'prismaticburst', name: 'Prismatic Burst', icon: '💥', category: 'shaders', desc: 'Explosão cromática radiante' },
+    { id: 'lightning', name: 'Lightning Arc', icon: '⚡', category: 'shaders', desc: 'Descargas elétricas contínuas' },
+    { id: 'evileye', name: 'Evil Eye', icon: '👁️', category: 'shaders', desc: 'Olho místico observador' },
+    { id: 'lighttunnel', name: 'Light Tunnel', icon: '🚀', category: 'shaders', desc: 'Túnel hiperespacial' },
+    { id: 'ancidsquares', name: 'Acid Squares', icon: '🟩', category: 'shaders', desc: 'Geometria hipnótica ácida' },
+    { id: 'moltenmetal', name: 'Molten Metal', icon: '🌋', category: 'shaders', desc: 'Metal fundido incandescente' }
+  ];
+
+  let currentActiveTab = 'shaders';
+  const initialItem = BG_ITEMS_CATALOG.find(i => i.id === wallpaperCategory);
+  if (initialItem && initialItem.category) {
+    currentActiveTab = initialItem.category;
+  }
+  tabButtons.forEach(b => {
+    const isAct = (b.dataset.tab === currentActiveTab);
+    b.classList.toggle('active', isAct);
+    b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+  });
+
+  function renderBgCards() {
+    if (!gridContainer) return;
+    gridContainer.innerHTML = '';
+
+    BG_ITEMS_CATALOG.forEach(item => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = `bg-item-card ${item.id === wallpaperCategory ? 'active' : ''}`;
+      card.dataset.id = item.id;
+      card.dataset.category = item.category;
+      card.dataset.name = item.name.toLowerCase();
+      card.setAttribute('aria-label', `${item.name} (${item.category})`);
+
+      card.innerHTML = `
+        <div class="bg-card-left">
+          <span class="bg-card-icon">${item.icon}</span>
+          <span class="bg-card-name">${item.name}</span>
+        </div>
+        <div class="bg-card-status">
+          <span class="bg-card-dot"></span>
+        </div>
+      `;
+
+      card.addEventListener('click', (e) => {
+        e.preventDefault();
+        selectBackground(item.id);
+      });
+
+      gridContainer.appendChild(card);
+    });
+
+    applyFilter();
+  }
+
+  function selectBackground(id) {
+    wallpaperCategory = id;
+    localStorage.setItem('binaural_wallpaper_category', id);
+    if (gallerySelect) gallerySelect.value = id;
+    currentBgIndex = Math.floor(Math.random() * 8);
+
+    if (gridContainer) {
+      const allCards = gridContainer.querySelectorAll('.bg-item-card');
+      allCards.forEach(c => {
+        c.classList.toggle('active', c.dataset.id === id);
+      });
+    }
+
+    if (typeof window.cycleBgNow === 'function') {
+      window.cycleBgNow();
+    }
+  }
+
+  function applyFilter() {
+    if (!gridContainer) return;
+    const query = (searchInput ? searchInput.value.trim().toLowerCase() : '');
+    const cards = gridContainer.querySelectorAll('.bg-item-card');
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const matchCategory = (card.dataset.category === currentActiveTab);
+      const matchQuery = !query || card.dataset.name.includes(query) || (card.dataset.id && card.dataset.id.toLowerCase().includes(query));
+      const isVisible = query ? matchQuery : (matchCategory && matchQuery);
+
+      if (isVisible) {
+        card.classList.remove('is-filtered');
+        visibleCount++;
+      } else {
+        card.classList.add('is-filtered');
+      }
+    });
+
+    let emptyEl = gridContainer.querySelector('.bg-empty-search');
+    if (visibleCount === 0) {
+      if (!emptyEl) {
+        emptyEl = document.createElement('div');
+        emptyEl.className = 'bg-empty-search';
+        emptyEl.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i> Nenhuma atmosfera encontrada';
+        gridContainer.appendChild(emptyEl);
+      }
+    } else if (emptyEl) {
+      emptyEl.remove();
+    }
+  }
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabButtons.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      currentActiveTab = btn.dataset.tab;
+
+      if (searchInput && searchInput.value) {
+        searchInput.value = '';
+        if (searchClear) searchClear.style.display = 'none';
+      }
+      applyFilter();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      if (searchClear) searchClear.style.display = val ? 'flex' : 'none';
+      applyFilter();
+    });
+  }
+
+  if (searchClear) {
+    searchClear.addEventListener('click', () => {
+      if (searchInput) {
+        searchInput.value = '';
+        searchClear.style.display = 'none';
+        searchInput.focus();
+      }
+      applyFilter();
+    });
+  }
+
   const openSettings = () => {
-    if (settingsModal) settingsModal.classList.add('active');
+    if (settingsModal) {
+      settingsModal.classList.add('active');
+      document.body.classList.add('modal-open');
+      const currentItem = BG_ITEMS_CATALOG.find(i => i.id === wallpaperCategory);
+      if (currentItem && (!searchInput || !searchInput.value)) {
+        currentActiveTab = currentItem.category;
+        tabButtons.forEach(b => {
+          const match = b.dataset.tab === currentActiveTab;
+          b.classList.toggle('active', match);
+          b.setAttribute('aria-selected', match ? 'true' : 'false');
+        });
+        applyFilter();
+      }
+      setTimeout(() => {
+        const activeCard = gridContainer ? gridContainer.querySelector('.bg-item-card.active') : null;
+        if (activeCard) {
+          activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }, 80);
+    }
   };
+
   const closeSettings = () => {
-    if (settingsModal) settingsModal.classList.remove('active');
+    if (settingsModal) {
+      settingsModal.classList.remove('active');
+      document.body.classList.remove('modal-open');
+    }
   };
 
   btnOpenSettingsList.forEach(btn => {
     btn.addEventListener('click', openSettings);
   });
   if (settingsClose) settingsClose.addEventListener('click', closeSettings);
-  if (settingsBackdrop) settingsBackdrop.addEventListener('click', closeSettings);
+  if (settingsBackdrop) {
+    settingsBackdrop.addEventListener('click', closeSettings);
+    settingsBackdrop.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+    }, { passive: false });
+  }
+
+  if (settingsModal) {
+    settingsModal.addEventListener('touchmove', (e) => {
+      if (!e.target.closest('#bg-grid-container')) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && settingsModal && settingsModal.classList.contains('active')) {
+      closeSettings();
+    }
+  });
 
   if (gallerySelect) {
     gallerySelect.value = wallpaperCategory;
     gallerySelect.addEventListener('change', (e) => {
-      wallpaperCategory = e.target.value;
-      localStorage.setItem('binaural_wallpaper_category', e.target.value);
-      if (typeof window.cycleBgNow === 'function') window.cycleBgNow();
+      selectBackground(e.target.value);
     });
   }
 
@@ -3577,13 +3821,59 @@ function setupWallpaperControls() {
     });
   }
 
-  if (randomizeBtn) {
-    randomizeBtn.addEventListener('click', () => {
-      wallpaperCategory = getRandomGalleryFromPool();
-      if (gallerySelect) gallerySelect.value = wallpaperCategory;
-      if (typeof window.cycleBgNow === 'function') window.cycleBgNow();
+  if (blurSlider && blurDisplay) {
+    blurSlider.value = bgBlur;
+    blurDisplay.textContent = bgBlur;
+
+    blurSlider.addEventListener('input', (e) => {
+      bgBlur = parseInt(e.target.value) || 0;
+      blurDisplay.textContent = bgBlur;
+      localStorage.setItem('binaural_bg_blur', bgBlur);
+      applyBackgroundAtmosphere();
     });
   }
+
+  if (dimSlider && dimDisplay) {
+    dimSlider.value = bgDim;
+    dimDisplay.textContent = bgDim;
+
+    dimSlider.addEventListener('input', (e) => {
+      bgDim = parseInt(e.target.value) || 0;
+      dimDisplay.textContent = bgDim;
+      localStorage.setItem('binaural_bg_dim', bgDim);
+      applyBackgroundAtmosphere();
+    });
+  }
+
+  if (randomizeBtn) {
+    randomizeBtn.addEventListener('click', () => {
+      const randomCategory = getRandomGalleryFromPool();
+      const item = BG_ITEMS_CATALOG.find(i => i.id === randomCategory);
+      if (item && item.category !== currentActiveTab) {
+        currentActiveTab = item.category;
+        tabButtons.forEach(b => {
+          const match = b.dataset.tab === currentActiveTab;
+          b.classList.toggle('active', match);
+          b.setAttribute('aria-selected', match ? 'true' : 'false');
+        });
+        if (searchInput) {
+          searchInput.value = '';
+          if (searchClear) searchClear.style.display = 'none';
+        }
+        applyFilter();
+      }
+      selectBackground(randomCategory);
+
+      setTimeout(() => {
+        const activeCard = gridContainer ? gridContainer.querySelector(`.bg-item-card[data-id="${randomCategory}"]`) : null;
+        if (activeCard) {
+          activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }, 60);
+    });
+  }
+
+  renderBgCards();
 }
 
 // --------------------------------------------------------------------------
