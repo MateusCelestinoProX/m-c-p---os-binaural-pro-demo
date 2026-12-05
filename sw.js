@@ -1,5 +1,5 @@
 // Binaural Labs Pro Demo - Service Worker for Offline Performance & Edge Caching
-const CACHE_NAME = 'binaural-pro-demo-v1';
+const CACHE_NAME = 'binaural-pro-demo-v13';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -41,6 +41,26 @@ self.addEventListener('fetch', (event) => {
   // Audio files (.mp3, .wav) are cached into IndexedDB for persistent storage & full range seeking
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.pathname.endsWith('.mp3') || url.pathname.endsWith('.wav')) {
+    return;
+  }
+
+  // Network-First para documentos e scripts da aplicação web (evita JS/HTML obsoleto em cache)
+  const isAppShell = event.request.mode === 'navigate'
+    || url.pathname === '/'
+    || url.pathname.endsWith('.html')
+    || url.pathname.endsWith('.js')
+    || url.pathname.endsWith('.css');
+
+  if (isAppShell) {
+    event.respondWith(
+      fetch(event.request).then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
+          const clone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return networkResponse;
+      }).catch(() => caches.match(event.request))
+    );
     return;
   }
 

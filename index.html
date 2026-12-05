@@ -33,7 +33,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
-  <link rel="stylesheet" href="style.css?v=2.4">
+  <link rel="stylesheet" href="style.css?v=2.9">
 
   <script>
     // Delegador Global de Suspensão de Segundo Plano e Economia de Hardware
@@ -247,9 +247,20 @@
         </div>
       </div>
 
-      <!-- Lista de Faixas -->
+      <!-- Lista de Faixas (Mobile: todas | Desktop: fila ativa e em memória) -->
       <div class="tracks-section">
-        <h3>Faixas Binaurais</h3>
+        <div class="tracks-section-header">
+          <h3>Faixas Binaurais</h3>
+          <button type="button" id="btn-clear-queue" class="btn-clear-queue" title="Limpar fila de reprodução" style="display: none;">
+            <i class="fa-solid fa-xmark"></i> Limpar fila
+          </button>
+        </div>
+
+        <div class="desktop-active-empty" id="desktop-active-empty">
+          <i class="fa-solid fa-wave-square"></i>
+          <span>Nenhuma faixa na fila</span>
+          <p>Dê play em uma faixa ao lado para controlar volume, velocidade e ganho aqui.</p>
+        </div>
         
         <div class="tracks-list" id="tracks-list">
           <!-- As faixas serão renderizadas dinamicamente via JS -->
@@ -270,6 +281,35 @@
           </button>
         </div>
       </footer>
+
+      <!-- Painel Direito Desktop Only: Audio Player Puro (Play / Pause) -->
+      <aside class="desktop-player-panel" id="desktop-player-panel" aria-label="Biblioteca de Faixas">
+        <div class="tracks-header-bar">
+          <div class="tracks-header-title">
+            <h3>Frequências &amp; Binaurais</h3>
+            <span class="desktop-tracks-counter" id="desktop-tracks-counter">0 faixas</span>
+          </div>
+
+          <div class="desktop-tracks-toolbar" id="desktop-tracks-toolbar">
+            <div class="desktop-search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="desktop-track-search" placeholder="Buscar faixa..." autocomplete="off" aria-label="Buscar faixas">
+              <button type="button" id="desktop-search-clear" class="desktop-search-clear" title="Limpar busca" aria-label="Limpar busca" style="display: none;">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <div class="desktop-filter-pills" role="group" aria-label="Filtrar faixas">
+              <button type="button" class="desktop-filter-pill active" data-filter="all">Todas</button>
+              <button type="button" class="desktop-filter-pill" data-filter="playing">Tocando</button>
+              <button type="button" class="desktop-filter-pill" data-filter="offline">Offline</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="desktop-playlist" id="desktop-playlist">
+          <!-- Lista limpa gerada dinamicamente para Desktop Only (apenas Play / Pause) -->
+        </div>
+      </aside>
 
     </section>
   </main>
@@ -353,6 +393,6 @@
   <!-- Scripts -->
   <script src="js/vendor/three.min.js"></script>
   <script type="module" src="js/webgl-backgrounds.js"></script>
-  <script src="app.js?v=2.4"></script>
+  <script src="app.js?v=2.9"></script>
 </body>
 </html>
