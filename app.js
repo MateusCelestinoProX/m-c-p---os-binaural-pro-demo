@@ -3426,7 +3426,11 @@ function initBackground() {
       if (webglContainer) webglContainer.style.display = "block";
 
       if (typeof window.renderWebGLBackground === "function") {
-        window.renderWebGLBackground(webglTypes[galaxyBitsIndex]);
+        try {
+          window.renderWebGLBackground(webglTypes[galaxyBitsIndex]);
+        } catch (err) {
+          console.warn("WebGL shader render skipped:", err);
+        }
         galaxyBitsIndex = (galaxyBitsIndex + 1) % webglTypes.length;
       }
       return;
