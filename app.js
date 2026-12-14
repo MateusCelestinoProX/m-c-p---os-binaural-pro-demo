@@ -169,17 +169,17 @@ function getRandomGalleryFromPool() {
 // 3. ESTADO GLOBAL DO SISTEMA
 // --------------------------------------------------------------------------
 let isUnlocked = false;
-let wallpaperCategory = localStorage.getItem('binaural_wallpaper_category') || 'random';
+let wallpaperCategory = localStorage.getItem('binaural_wallpaper_category') || 'galaxybits';
 if (wallpaperCategory === 'acidsquares') {
   wallpaperCategory = 'ancidsquares';
   try { localStorage.setItem('binaural_wallpaper_category', 'ancidsquares'); } catch(e) {}
 } else if (!VALID_BG_CATEGORIES.has(wallpaperCategory)) {
-  wallpaperCategory = 'random';
-  try { localStorage.setItem('binaural_wallpaper_category', 'random'); } catch(e) {}
+  wallpaperCategory = 'galaxybits';
+  try { localStorage.setItem('binaural_wallpaper_category', 'galaxybits'); } catch(e) {}
 }
 let currentBgIndex = 0;
 let bgInterval = null;
-let bgSpeed = parseInt(localStorage.getItem('binaural_speed')) || 10000;
+let bgSpeed = parseInt(localStorage.getItem('binaural_speed')) || 3000;
 let bgBlur = parseInt(localStorage.getItem('binaural_bg_blur')) || 0;
 if (isNaN(bgBlur) || bgBlur < 0 || bgBlur > 25) bgBlur = 0;
 let bgDim = parseInt(localStorage.getItem('binaural_bg_dim'));
