@@ -1,16 +1,16 @@
-# Graph Report - m-c-p---os-binaural-pro-demo  (2026-12-05)
+# Graph Report - m-c-p---os-binaural-pro-demo  (2026-12-14)
 
 ## Corpus Check
-- 9 files · ~87,269 words
+- 9 files · ~87,441 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2371 nodes · 5389 edges · 133 communities (68 shown, 58 thin omitted)
+- 2372 nodes · 5391 edges · 126 communities (64 shown, 56 thin omitted)
 - Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 338 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0e99c4cb`
+- Built from commit: `a5e2f9b7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,9 +21,9 @@
 - At
 - tn
 - U
-- s
+- constructor
 - vt
-- .setAttribute
+- en
 - sn
 - St
 - ws
@@ -33,20 +33,20 @@
 - Lt
 - Lc
 - .multiplyScalar
-- as
+- ec
 - Ce
 - bind
-- .intersectMeshes
+- .applyMatrix4
 - .z
-- .dispatchEvent
+- .constructor
 - kl
 - .invert
-- .constructor
-- fe
-- yc
+- mi
 - .copy
-- copy
-- Wn
+- yc
+- ke
+- .constructor
+- _sceneToCubeUV
 - it
 - Ne
 - yt
@@ -58,25 +58,25 @@
 - xc
 - tn
 - bt
-- _a
+- Xe
 - se
 - ks
-- .applyMatrix4
+- ls
 - nl
 - re
 - rh
 - be
 - bl
-- zt
-- ._update
+- xs
+- wo
 - package.json
-- Xe
-- ht
+- no
+- qo
 - Jr
 - 🛠️ Arquitetura Técnica
 - W
 - le
-- mc
+- .getRenderList
 - ml
 - yo
 - setupTrackEventListeners
@@ -87,31 +87,32 @@
 - parseObject
 - nc
 - ol
-- setMasterVolume
+- unlockAppWithTracks
 - K
-- ds
+- qc
 - Na
 - hl
-- .constructor
+- as
+- .addAttribute
 - parse
 - .x
 - Al
 - ct
-- mo
+- fo
 - .setHSL
 - manifest.json
 - initBackground
 - gr
 - fl
 - syncDesktopPlaylistState
-- ei
+- t
 - ia
 - ge
 - vercel.json
-- unlockAppWithTracks
-- i
+- checkAllCachesAndStartDownloads
+- .add
 - Rl
-- .fromJSON
+- dl
 - _s
 - Kn
 - .toJSON
@@ -119,28 +120,21 @@
 - zl
 - setupWallpaperControls
 - ic
-- Mh
-- vi
+- ya
+- je
 - rc
 - Zc
-- .constructor
-- clone
+- sr
+- copy
 - drawVisualizer
 - ms
 - jt
 - sw.js
-- constructor
-- fr
-- xe
+- update
+- Tt
+- Et
 - ss
-- cs
-- Do
-- .copyLinearToSRGB
-- fo
-- hs
-- Yl
-- zo
-- bo
+- updateMatrixWorld
 
 ## God Nodes (most connected - your core abstractions)
 1. `_` - 208 edges
@@ -159,149 +153,149 @@
   js/ogl.js → js/vendor/three.min.js
 - `ws()` --indirect_call--> `R()`  [INFERRED]
   js/vendor/three.min.js → js/ogl.js
+- `j()` --indirect_call--> `Y()`  [INFERRED]
+  js/ogl.js → js/vendor/three.min.js
+- `gt()` --indirect_call--> `j()`  [INFERRED]
+  js/vendor/three.min.js → js/ogl.js
 - `et()` --indirect_call--> `S()`  [INFERRED]
-  js/ogl.js → js/vendor/three.min.js
-- `et()` --indirect_call--> `Y()`  [INFERRED]
-  js/ogl.js → js/vendor/three.min.js
-- `xs()` --indirect_call--> `Y()`  [INFERRED]
   js/ogl.js → js/vendor/three.min.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (133 total, 58 thin omitted)
+## Communities (126 total, 56 thin omitted)
 
 ### Community 0 - "webgl-backgrounds.js"
 Cohesion: 0.06
-Nodes (60): buildStrandsPalette(), easePower2InOut(), getOptimizedDPR(), hexToRgb(), hexToRgbArr(), initAcidSquares(), initAntigravity(), initAurora() (+52 more)
+Nodes (61): gt, buildStrandsPalette(), easePower2InOut(), getOptimizedDPR(), hexToRgb(), hexToRgbArr(), initAcidSquares(), initAntigravity() (+53 more)
 
 ### Community 1 - "_"
-Cohesion: 0.04
-Nodes (46): _, ae(), at, bs(), bt(), ct(), dt, Ei (+38 more)
+Cohesion: 0.03
+Nodes (51): _, ae(), at, bs(), bt(), ce(), ct(), dt (+43 more)
 
 ### Community 2 - "three.min.js"
 Cohesion: 0.04
-Nodes (25): bi(), bs, $c(), er(), fi(), Ga, Hi(), hr() (+17 more)
+Nodes (28): bi(), br(), bs, $c(), er(), Ga, Hi(), hr() (+20 more)
+
+### Community 3 - "At"
+Cohesion: 0.06
+Nodes (4): pe, xe(), At, fe
+
+### Community 4 - "tn"
+Cohesion: 0.08
+Nodes (3): bo, $e(), tn
 
 ### Community 5 - "U"
 Cohesion: 0.05
-Nodes (15): ai(), ci(), di(), fi(), gi(), hi(), ii(), li() (+7 more)
+Nodes (17): ai(), ci(), di(), fi(), gi(), hi(), ii(), li() (+9 more)
 
-### Community 6 - "s"
-Cohesion: 0.24
-Nodes (12): s(), l(), o(), i(), a(), a(), s(), l() (+4 more)
+### Community 6 - "constructor"
+Cohesion: 0.15
+Nodes (29): constructor(), d(), u(), y(), gi(), ht(), i(), a() (+21 more)
 
-### Community 8 - ".setAttribute"
-Cohesion: 0.17
-Nodes (6): ca, v(), mn, i(), p(), yn()
+### Community 8 - "en"
+Cohesion: 0.09
+Nodes (6): ca, Da, v(), en, mn, ti
 
 ### Community 9 - "sn"
 Cohesion: 0.05
 Nodes (11): an, cn, dn, fn, hn, ln, on, pn (+3 more)
 
 ### Community 11 - "ws"
-Cohesion: 0.14
-Nodes (16): L(), C(), f(), m(), mt(), setValue(), _t, ws() (+8 more)
+Cohesion: 0.11
+Nodes (18): L(), dispose(), C(), f(), m(), oi(), setValue(), uh() (+10 more)
 
 ### Community 12 - "app.js"
 Cohesion: 0.05
 Nodes (36): appMain, audioCtxQueue, audioSourcesMap, badgePlayingCount, bgDim, bgLayerActive, bgLayerNext, bgSlideshow (+28 more)
 
 ### Community 13 - "gt"
-Cohesion: 0.21
-Nodes (17): j(), tt(), O(), ps(), B(), I(), J(), K() (+9 more)
+Cohesion: 0.13
+Nodes (29): tt(), ds(), F(), G(), k(), V(), s(), F() (+21 more)
 
 ### Community 16 - "Lc"
 Cohesion: 0.08
 Nodes (4): bc, getInput(), getOutput(), Lc
 
-### Community 17 - ".multiplyScalar"
-Cohesion: 0.14
-Nodes (4): S(), A(), setDirection(), setFromCamera()
-
-### Community 18 - "as"
-Cohesion: 0.14
-Nodes (4): as(), ec, is(), os()
-
 ### Community 19 - "Ce"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (4): Ee(), Te(), Ce, sh
 
-### Community 22 - ".z"
-Cohesion: 0.07
-Nodes (6): Gs(), Hs(), Os(), qs(), Rt(), Xs()
+### Community 23 - ".constructor"
+Cohesion: 0.13
+Nodes (10): Re(), S(), gn(), gs, o(), M(), b(), v() (+2 more)
 
-### Community 23 - ".dispatchEvent"
-Cohesion: 0.16
-Nodes (4): Re(), gs, v(), ys
+### Community 24 - "kl"
+Cohesion: 0.14
+Nodes (3): kl, Ql, vl()
 
 ### Community 25 - ".invert"
-Cohesion: 0.09
-Nodes (8): _e(), Se(), we(), yi(), qn, Si(), ti, updateMatrixWorld()
+Cohesion: 0.17
+Nodes (3): _e(), Se(), qn
 
-### Community 26 - ".constructor"
-Cohesion: 0.14
-Nodes (18): d(), u(), y(), gi(), v(), mi(), g(), p() (+10 more)
+### Community 26 - "mi"
+Cohesion: 0.25
+Nodes (3): mi(), y(), x()
 
-### Community 27 - "fe"
-Cohesion: 0.12
-Nodes (3): me(), pe, fe
+### Community 27 - ".copy"
+Cohesion: 0.16
+Nodes (4): he(), Lt, Ot, ur()
 
-### Community 29 - ".copy"
-Cohesion: 0.06
-Nodes (15): er, he(), ji(), ke, Lt, nn(), Ot, sr() (+7 more)
+### Community 29 - "ke"
+Cohesion: 0.08
+Nodes (9): er, Ie(), ji(), ke, Ne(), ue(), we(), ye() (+1 more)
 
-### Community 30 - "copy"
+### Community 31 - "_sceneToCubeUV"
 Cohesion: 0.11
-Nodes (3): ai, copy(), sc
-
-### Community 31 - "Wn"
-Cohesion: 0.11
-Nodes (23): _allocateTargets(), _applyPMREM(), _blur(), _cleanup(), compileCubemapShader(), compileEquirectangularShader(), _compileMaterial(), fromCubemap() (+15 more)
+Nodes (22): _allocateTargets(), _applyPMREM(), _blur(), _cleanup(), compileCubemapShader(), compileEquirectangularShader(), _compileMaterial(), fromCubemap() (+14 more)
 
 ### Community 32 - "it"
 Cohesion: 0.13
-Nodes (4): Ds(), it, St, ui()
+Nodes (4): Ds(), it, or, St
 
 ### Community 35 - "ar"
-Cohesion: 0.13
-Nodes (4): ar, dr(), pr(), _r
+Cohesion: 0.16
+Nodes (3): ar, dr(), pr()
 
 ### Community 36 - "V"
-Cohesion: 0.09
-Nodes (3): De(), qi(), V
+Cohesion: 0.07
+Nodes (5): cr, De(), ki(), qi(), V
 
 ### Community 37 - "mr"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (4): kt(), mr, Ut(), yr
 
-### Community 42 - "bt"
+### Community 41 - "tn"
 Cohesion: 0.14
-Nodes (6): Aa, bt, ii, li(), parseTextures(), Ra
+Nodes (6): fr(), A(), E(), m(), ns(), tn
 
-### Community 46 - ".applyMatrix4"
-Cohesion: 0.07
-Nodes (5): ri(), Ea(), jn(), ls(), xs
+### Community 42 - "bt"
+Cohesion: 0.17
+Nodes (5): bt, ii, li(), parseTextures(), Ra
+
+### Community 43 - "Xe"
+Cohesion: 0.11
+Nodes (7): _a, cs, Do, go, hs, Xe(), zo
 
 ### Community 50 - "be"
-Cohesion: 0.21
-Nodes (6): be(), gt, rn, l(), h(), l()
+Cohesion: 0.31
+Nodes (5): be(), rn, l(), h(), l()
 
-### Community 52 - "zt"
-Cohesion: 0.24
-Nodes (4): Ie(), Ne(), or, zt
+### Community 52 - "xs"
+Cohesion: 0.20
+Nodes (3): setFromCamera(), wh(), xs
+
+### Community 53 - "wo"
+Cohesion: 0.18
+Nodes (3): jo, wo, xo
 
 ### Community 54 - "package.json"
 Cohesion: 0.12
 Nodes (16): author, description, keywords, license, main, name, repository, type (+8 more)
 
-### Community 55 - "Xe"
-Cohesion: 0.10
-Nodes (21): Ah, ao(), co(), eo(), fh, go, ho(), io() (+13 more)
-
-### Community 56 - "ht"
-Cohesion: 0.40
-Nodes (3): ht(), setFromCartesianCoords(), setFromVector3()
+### Community 55 - "no"
+Cohesion: 0.14
+Nodes (12): ao(), eo(), ho(), io(), ja(), no(), oo(), ro() (+4 more)
 
 ### Community 57 - "Jr"
 Cohesion: 0.22
@@ -312,23 +306,19 @@ Cohesion: 0.17
 Nodes (11): 1. Web Audio DSP Chain (Anti-Clipping & Amplificação), 2. Mixagem Paralela e Time-Stretching, 3. Motor WebGL com 37 Shaders Nativos, 4. Persistência Offline com IndexedDB & Service Worker, 🛠️ Arquitetura Técnica, 👤 Autor, 🎧 Binaural Labs Pro — Interactive Portfolio Demo, 🚀 Como Executar Localmente (+3 more)
 
 ### Community 59 - "W"
-Cohesion: 0.06
-Nodes (14): bi(), Fs(), _i(), on, pn, pt, Si(), Ti() (+6 more)
-
-### Community 63 - "yo"
-Cohesion: 0.14
-Nodes (3): jo, qo, yo
+Cohesion: 0.05
+Nodes (15): bi(), cs, Fs(), _i(), is, on, pn, pt (+7 more)
 
 ### Community 64 - "setupTrackEventListeners"
 Cohesion: 0.22
 Nodes (14): applyTrackAudioSettings(), connectTrackToWebAudio(), handleTrackStoppedState(), hasAnyActiveOrDesiredTracks(), initAudioEngine(), nextTrackToken(), safePlayTrack(), scheduleOrApplySeek() (+6 more)
 
 ### Community 65 - "e"
-Cohesion: 0.33
-Nodes (4): cl, load(), or(), e()
+Cohesion: 0.26
+Nodes (6): cl, i(), load(), or(), e(), o()
 
 ### Community 67 - "q"
-Cohesion: 0.25
+Cohesion: 0.23
 Nodes (3): p(), q, zi()
 
 ### Community 69 - "parseObject"
@@ -336,44 +326,40 @@ Cohesion: 0.10
 Nodes (7): fa, $l, parseObject(), Rs, ta, tc, Vs
 
 ### Community 72 - "ol"
-Cohesion: 0.15
+Cohesion: 0.17
 Nodes (4): ol, setTexturePath(), uc, vc
 
-### Community 73 - "setMasterVolume"
-Cohesion: 0.32
-Nodes (8): calculateDecibels(), setMasterBoost(), setMasterVolume(), setupMasterBoostControls(), setupMasterVolumeControls(), setupSoundMasterWidget(), toggleMasterBoost(), toggleMasterMute()
+### Community 73 - "unlockAppWithTracks"
+Cohesion: 0.33
+Nodes (9): calculateDecibels(), setMasterBoost(), setMasterVolume(), setupMasterBoostControls(), setupMasterVolumeControls(), setupSoundMasterWidget(), toggleMasterBoost(), toggleMasterMute() (+1 more)
 
 ### Community 74 - "K"
-Cohesion: 0.15
-Nodes (5): br, K, kr, nr, zr
-
-### Community 75 - "ds"
-Cohesion: 0.17
-Nodes (14): ds(), F(), G(), k(), V(), z(), s(), F() (+6 more)
+Cohesion: 0.22
+Nodes (3): br, K, kr
 
 ### Community 76 - "Na"
 Cohesion: 0.18
 Nodes (5): Ba, Ko, Na, _o, to()
 
 ### Community 77 - "hl"
-Cohesion: 0.22
-Nodes (5): hl, parseImages(), sl, ul, o()
+Cohesion: 0.28
+Nodes (4): hl, parseImages(), sl, ul
 
-### Community 79 - ".constructor"
-Cohesion: 0.13
-Nodes (5): cs, is, rr, Ys(), Mt()
+### Community 78 - "as"
+Cohesion: 0.25
+Nodes (3): as(), is(), os()
 
 ### Community 80 - "parse"
-Cohesion: 0.29
-Nodes (6): bindSkeletons(), il(), parse(), parseAnimations(), parseSkeletons(), pc
+Cohesion: 0.14
+Nodes (9): bindSkeletons(), il(), oc, parse(), parseAnimations(), parseGeometries(), parseShapes(), parseSkeletons() (+1 more)
 
 ### Community 83 - "ct"
-Cohesion: 0.09
-Nodes (4): ct(), es(), ns(), qc
+Cohesion: 0.14
+Nodes (4): ct(), es(), ns(), Mt()
 
-### Community 84 - "mo"
-Cohesion: 0.38
-Nodes (3): mo(), l(), po
+### Community 84 - "fo"
+Cohesion: 0.24
+Nodes (4): fo(), mo(), l(), po
 
 ### Community 85 - ".setHSL"
 Cohesion: 0.33
@@ -384,84 +370,76 @@ Cohesion: 0.20
 Nodes (9): background_color, description, display, icons, name, orientation, short_name, start_url (+1 more)
 
 ### Community 87 - "initBackground"
-Cohesion: 0.43
-Nodes (8): getRandomGalleryFromPool(), initBackground(), changeBackground(), getNextBgUrl(), loadVideoSource(), playNextVideoTrack(), startBgInterval(), updateIndicator()
+Cohesion: 0.46
+Nodes (8): initBackground(), changeBackground(), getNextBgUrl(), loadVideoSource(), playNextVideoTrack(), shuffleShaderOrder(), startBgInterval(), updateIndicator()
 
 ### Community 90 - "syncDesktopPlaylistState"
 Cohesion: 0.33
 Nodes (9): applyDesktopTrackFilters(), escapeHtml(), formatTimeMMSS(), renderDesktopPlaylist(), renderTracks(), setupDesktopKeyboardNavigation(), setupDesktopPlayerToolbar(), syncDesktopPlaylistState() (+1 more)
 
-### Community 91 - "ei"
-Cohesion: 0.10
-Nodes (8): dispose(), ei, Et, ni, rt, Tt, Tt(), yi()
+### Community 91 - "t"
+Cohesion: 0.17
+Nodes (6): ei, s(), t(), l(), o(), rt
 
 ### Community 95 - "vercel.json"
 Cohesion: 0.25
 Nodes (7): cleanUrls, headers, outputDirectory, rewrites, $schema, trailingSlash, version
 
-### Community 96 - "unlockAppWithTracks"
-Cohesion: 0.24
-Nodes (12): applyPendingCachedSrcIfIdle(), checkAllCachesAndStartDownloads(), ensureTrackCachedSource(), getCachedAudio(), hasCachedAudio(), openDB(), processDownloadQueue(), queueSingleTrackDownload() (+4 more)
+### Community 96 - "checkAllCachesAndStartDownloads"
+Cohesion: 0.27
+Nodes (11): applyPendingCachedSrcIfIdle(), checkAllCachesAndStartDownloads(), ensureTrackCachedSource(), getCachedAudio(), hasCachedAudio(), openDB(), processDownloadQueue(), queueSingleTrackDownload() (+3 more)
 
-### Community 97 - "i"
-Cohesion: 0.21
-Nodes (9): ze, br(), i(), je, c(), oi(), r(), n() (+1 more)
-
-### Community 99 - ".fromJSON"
-Cohesion: 0.14
-Nodes (3): dl, oc, parseGeometries()
+### Community 101 - "_s"
+Cohesion: 0.22
+Nodes (3): Ys(), _s(), n()
 
 ### Community 102 - "Kn"
-Cohesion: 0.11
-Nodes (4): fs, Jl, Kn, vl()
+Cohesion: 0.14
+Nodes (3): fs, Jl, Kn
 
 ### Community 103 - ".toJSON"
-Cohesion: 0.12
+Cohesion: 0.13
 Nodes (3): ac, r(), el
 
-### Community 105 - "zl"
-Cohesion: 0.22
-Nodes (3): n(), parseShapes(), zl
-
 ### Community 106 - "setupWallpaperControls"
-Cohesion: 0.60
-Nodes (5): applyBackgroundAtmosphere(), setupWallpaperControls(), applyFilter(), renderBgCards(), selectBackground()
+Cohesion: 0.47
+Nodes (6): applyBackgroundAtmosphere(), getRandomGalleryFromPool(), setupWallpaperControls(), applyFilter(), renderBgCards(), selectBackground()
 
-### Community 113 - ".constructor"
-Cohesion: 0.40
-Nodes (3): v(), tr, R()
+### Community 108 - "ya"
+Cohesion: 0.14
+Nodes (8): Ah, co(), fh, hh, lo(), Mh, uo(), ya
 
-### Community 114 - "clone"
-Cohesion: 0.12
-Nodes (4): clone(), ts(), Wl, Xn()
+### Community 113 - "sr"
+Cohesion: 0.14
+Nodes (10): v(), nn(), sr(), C(), et(), j(), N(), xs() (+2 more)
 
-### Community 119 - "constructor"
-Cohesion: 0.09
-Nodes (11): ci, constructor(), Da, en, t(), hh, pi(), p() (+3 more)
+### Community 114 - "copy"
+Cohesion: 0.11
+Nodes (5): ai, clone(), copy(), ts(), Wl
 
-### Community 121 - "fr"
-Cohesion: 0.83
-Nodes (4): fr(), A(), E(), m()
+### Community 119 - "update"
+Cohesion: 0.11
+Nodes (16): ci, fi(), ni, i(), pi(), p(), V(), update() (+8 more)
 
 ## Knowledge Gaps
 - **105 isolated node(s):** `DEFAULT_TRACKS`, `GALLERIES`, `CINEMATIC_VIDEOS`, `GALLERIES_POOL`, `webglTypes` (+100 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 724 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **58 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **56 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `_` connect `_` to `webgl-backgrounds.js`, `U`, `Ce`, `.intersectMeshes`, `.z`, `.dispatchEvent`, `.invert`, `fe`, `.copy`, `it`, `ar`, `V`, `mr`, `tn`, `se`, `ks`, `.applyMatrix4`, `be`, `zt`, `Jr`, `W`, `le`, `en`, `q`, `K`, `.constructor`, `.x`, `gr`, `i`, `.constructor`, `fr`, `xe`?**
-  _High betweenness centrality (0.321) - this node is a cross-community bridge._
-- **Why does `ws()` connect `ws` to `three.min.js`, `tn`, `s`, `vt`, `.setAttribute`, `St`, `gt`, `Lt`, `.multiplyScalar`, `Ce`, `.dispatchEvent`, `.invert`, `.constructor`, `copy`, `bt`, `_a`, `se`, `.applyMatrix4`, `yo`, `ds`, `.constructor`, `parse`, `ei`, `ia`, `i`, `.constructor`, `constructor`?**
-  _High betweenness centrality (0.141) - this node is a cross-community bridge._
-- **Why does `Lt` connect `Lt` to `hs`, `three.min.js`, `Yl`, `s`, `.setAttribute`, `sn`, `ws`, `eh`, `.multiplyScalar`, `as`, `Ce`, `.dispatchEvent`, `.invert`, `.constructor`, `fe`, `Ne`, `pt`, `.applyMatrix4`, `re`, `rh`, `ml`, `.length`, `ds`, `.parse`, `i`, `.fromJSON`, `.fromArray`, `jt`, `constructor`?**
-  _High betweenness centrality (0.111) - this node is a cross-community bridge._
+- **Why does `_` connect `_` to `webgl-backgrounds.js`, `At`, `U`, `Ce`, `.applyMatrix4`, `.z`, `.constructor`, `.invert`, `.copy`, `ke`, `it`, `ar`, `V`, `mr`, `tn`, `ks`, `be`, `Jr`, `W`, `le`, `.getRenderList`, `en`, `q`, `K`, `.addAttribute`, `.x`, `gr`, `_s`, `je`, `sr`?**
+  _High betweenness centrality (0.341) - this node is a cross-community bridge._
+- **Why does `ws()` connect `ws` to `three.min.js`, `updateMatrixWorld`, `tn`, `constructor`, `vt`, `en`, `St`, `gt`, `Lt`, `.multiplyScalar`, `.applyMatrix4`, `.constructor`, `mi`, `bt`, `Xe`, `se`, `xs`, `yo`, `parse`, `ct`, `t`, `ia`, `.add`, `sr`, `copy`, `update`?**
+  _High betweenness centrality (0.154) - this node is a cross-community bridge._
+- **Why does `R()` connect `sr` to `_`, `ws`, `ke`?**
+  _High betweenness centrality (0.110) - this node is a cross-community bridge._
 - **Are the 21 inferred relationships involving `ws()` (e.g. with `L()` and `R()`) actually correct?**
   _`ws()` has 21 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `DEFAULT_TRACKS`, `GALLERIES`, `CINEMATIC_VIDEOS` to the rest of the system?**
   _105 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `webgl-backgrounds.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.06376726417866588 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06134453781512605 - nodes in this community are weakly interconnected._
 - **Should `_` be split into smaller, more focused modules?**
-  _Cohesion score 0.03537812398571892 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.03277310924369748 - nodes in this community are weakly interconnected._

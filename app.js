@@ -3310,12 +3310,27 @@ function initBackground() {
   const layer2 = document.getElementById("bg-layer-next");
   const indicator = document.getElementById("current-bg-indicator");
 
+  function shuffleShaderOrder(items, avoidFirst) {
+    const arr = [...items];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    if (avoidFirst && arr.length > 1 && arr[0] === avoidFirst) {
+      const swapIdx = 1 + Math.floor(Math.random() * (arr.length - 1));
+      [arr[0], arr[swapIdx]] = [arr[swapIdx], arr[0]];
+    }
+    return arr;
+  }
+
   let activeSlide = layer1;
   let activeVidEl = video1;
   let nextVidEl = video2;
   let currentVidIdx = 0;
   let isVideoLoopRunning = false;
+  let galaxyBitsQueue = shuffleShaderOrder(webglTypes);
   let galaxyBitsIndex = 0;
+  let lastGalaxyBitsShader = null;
   let currentEffectiveCategory = wallpaperCategory;
 
   function updateIndicator(text) {
@@ -3425,13 +3440,26 @@ function initBackground() {
       if (layer2) layer2.style.display = "none";
       if (webglContainer) webglContainer.style.display = "block";
 
-      if (typeof window.renderWebGLBackground === "function") {
-        try {
-          window.renderWebGLBackground(webglTypes[galaxyBitsIndex]);
-        } catch (err) {
-          console.warn("WebGL shader render skipped:", err);
+      const currentShaderId = galaxyBitsQueue[galaxyBitsIndex] || webglTypes[0];
+      lastGalaxyBitsShader = currentShaderId;
+
+      const execRender = (retries = 0) => {
+        if (typeof window.renderWebGLBackground === "function") {
+          try {
+            window.renderWebGLBackground(currentShaderId);
+          } catch (err) {
+            console.warn("WebGL shader render skipped:", err);
+          }
+        } else if (retries < 25) {
+          setTimeout(() => execRender(retries + 1), 60);
         }
-        galaxyBitsIndex = (galaxyBitsIndex + 1) % webglTypes.length;
+      };
+      execRender();
+
+      galaxyBitsIndex += 1;
+      if (galaxyBitsIndex >= galaxyBitsQueue.length) {
+        galaxyBitsQueue = shuffleShaderOrder(webglTypes, lastGalaxyBitsShader);
+        galaxyBitsIndex = 0;
       }
       return;
     }
@@ -3532,7 +3560,7 @@ function initBackground() {
       if (typeof window.resumeWebGLBackground === "function") {
         window.resumeWebGLBackground();
       } else if (typeof window.renderWebGLBackground === "function") {
-        window.renderWebGLBackground(effective === "galaxybits" ? (webglTypes[galaxyBitsIndex] || webglTypes[0]) : effective);
+        window.renderWebGLBackground(effective === "galaxybits" ? (lastGalaxyBitsShader || galaxyBitsQueue[galaxyBitsIndex] || webglTypes[0]) : effective);
       }
     }
   };
