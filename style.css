@@ -101,8 +101,8 @@ body {
   background: rgba(18, 6, 8, 0.6) !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   box-shadow: 0 28px 68px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 45, 55, 0.12) !important;
-  backdrop-filter: blur(40px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(40px) saturate(180%) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
   text-align: center;
   transition: transform 0.3s ease;
 }
@@ -209,6 +209,7 @@ body {
   height: calc(100dvh + 40px);
   z-index: -2;
   overflow: hidden;
+  contain: strict;
 }
 
 .bg-layer, .bg-slide {
@@ -260,6 +261,7 @@ body {
   pointer-events: auto;
   display: none;
   filter: blur(var(--bg-blur, 0px));
+  contain: strict;
 }
 
 .bg-overlay, #bg-overlay {
@@ -298,8 +300,8 @@ body {
   border: 1px solid var(--border-color);
   border-radius: 36px;
   box-shadow: var(--card-shadow), var(--inset-shadow);
-  backdrop-filter: blur(45px) saturate(220%);
-  -webkit-backdrop-filter: blur(45px) saturate(220%);
+  backdrop-filter: blur(22px) saturate(220%);
+  -webkit-backdrop-filter: blur(22px) saturate(220%);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -2120,8 +2122,8 @@ body.android-apk #btn-floating-bubble {
   background: rgba(18, 5, 5, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: var(--card-shadow), var(--inset-shadow);
-  backdrop-filter: blur(40px) saturate(200%);
-  -webkit-backdrop-filter: blur(40px) saturate(200%);
+  backdrop-filter: blur(20px) saturate(200%);
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
   z-index: 10;
   display: flex;
   flex-direction: column;
@@ -2369,8 +2371,8 @@ body.android-apk #btn-floating-bubble {
     background: rgba(16, 6, 8, 0.42);
     border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(52px) saturate(210%);
-    -webkit-backdrop-filter: blur(52px) saturate(210%);
+    backdrop-filter: blur(22px) saturate(210%);
+    -webkit-backdrop-filter: blur(22px) saturate(210%);
   }
 
   /* Coluna Esquerda: Interface Padrão Original (440px) — Vazia na forma base, exibe apenas as faixas tocando */
@@ -3018,8 +3020,8 @@ body.android-apk .player-footer {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
   display: flex;
   flex-direction: column;
   align-items: center;

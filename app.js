@@ -3527,7 +3527,7 @@ function initBackground() {
     if (webglTypes.includes(wallpaperCategory)) {
       return;
     }
-    bgInterval = setInterval(changeBackground, bgSpeed);
+    bgInterval = setInterval(() => { if (document.hidden) return; changeBackground(); }, bgSpeed);
   }
 
   startBgInterval();
@@ -4080,7 +4080,7 @@ const DemoShowcase = {
 
     if (this.progressInterval) clearInterval(this.progressInterval);
     let currentPct = 0;
-    this.progressInterval = setInterval(() => {
+    this.progressInterval = setInterval(() => { if (document.hidden) return;
       currentPct += Math.floor(Math.random() * 15) + 12;
       if (currentPct > 100) currentPct = 100;
 
