@@ -127,15 +127,102 @@ const DEFAULT_TRACKS = [
 // 2. GALERIAS DE BACKGROUNDS ESTÁTICAS E SHADERS WEBGL (DEMO EDITION)
 // --------------------------------------------------------------------------
 const GALLERIES = {
-  soft: [
-    "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=80",
-    "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=1920&q=80",
-    "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1920&q=80"
+  gym: [
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/gym/012f4996731b766a5f6fce9ae5fa16a0.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/gym/04747ba8c86d370f14b19aff88c73f77.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/gym/1-20260505_170907.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/gym/2-20260327_135337.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/gym/3-20260313_123924.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/gym/416bb19b1eefa7c850b4db3cb09bac12_-_co_pia.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/gym/4567a6460e49dca509404aa4031c11d2.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/gym/9811449c83f06fc824d7a95f235d376e_-_co_pia.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/gym/b3668afb13ab00288ff06c9d72453d19.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/gym/c6081876648f7ce1a6e4734daa79e7d4.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/gym/e5ef0ddde9b00540cdf18e4b226e0bee.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/gym/eca2c6f16007ec99ca3c5058876b2af6.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/gym/f4fcf6bb7808351828fbd6ed76cba496.jpg"
+  ],
+  flowers: [
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/flowers/59da96db902a205e9f90e651a4bcaa72.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/flowers/797d233401eae1b36818abc988af10d4.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/flowers/7f15501be01e3225966e2ab7fe1b735a.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/flowers/8e7943acb3073ec2e112542af9fcc2c6.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/flowers/a7a3a081d906882bcf9068afc3894eee.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/flowers/b268e4783280047be44e09f1fca7dec6.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/flowers/beb4c6ac11f067d61799142fe1a6e27d.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/flowers/e55174e6ec437489913f134318952c1e.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/flowers/video-casparjade-flowers.mp4",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/flowers/video-ethereal-art-01.mp4",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/flowers/video-ethereal-art-02.mp4",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/flowers/video-ethereal-art-03.mp4",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/flowers/video-pins-flowers-01.mp4"
   ],
   red: [
-    "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1920&q=80",
-    "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80",
-    "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=1920&q=80"
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/red/08c3aa3a5c3631b23cec57233f5c365c.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/red/465148a473500d0bf6c3b9c83b98ec92.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/red/6c5d14bcb2f0390ee694119aa6704655.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/red/7361af8ac2d01d02c9752f89b3365d47.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/red/963a4bd9af77842586e2b4cdd53eb931.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/red/f8247f7bffb7269d9e3b2310844b330d.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/red/fb71f9cd02c7e3f7e41589d90f6fdaa8.jpg"
+  ],
+  soft: [
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/05f22143098023a6978520a73a77637e.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/142622f0d35efbffebc9b8a7995168dd.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/2ed1bbbc36f98efb6bc1492f9dfd62e9.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/37c572ab0404204cb6f367c2a9f78a54.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/3e3b1728d96b733b8f3bbf418021dd42.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/47b16f9cf81f7fd7970174e5480bbf44.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/4bcfbdd3e887601ee60f33d7b796437a.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/69b55c9be40f117fd5f076d27334d2cf.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/6e86f5937cb8ef54593b94952a59d5a1.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/71acf6cb2cad2c986df87d817a06c33b.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/72859fb9ef398cd2a69777dc26d7d1d2.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/73ba35d0e4557dacaeb9ffaab42cd635.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/747c0ca848cc44632e4c94436348fe07.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/756e5f7a3bd5bb2b3c9914b5a26d96f7.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/79d8339d359c2237c12fd9a6517f04ba.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/7b78f45b8a8f62b1cb9c7477d0b83f63.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/800c456fafbe63fae067663194fe47e9.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/8f432d4e77f909f3abccb186f47ffff3.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/a79b1e16d1b288ed3ac05c54cb4042c2.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/b1cd9d06a79b40e08ff9b945cd051aab.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/b26f28a14964906204ec288ddf524432.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/bbf00645951aa952366c3a446a07c990.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/c4058aae27b4310eb2c979cf9f6a817d.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/dbcf969b5a495adc15c4e83ab11be202.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/e82d7e3487abb787a3398210d02801c8.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/f24ac251210bc82b90f9c33ce2438194.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/f9f930471adfb299ae9ad2f9b319421b.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/video-pins-soft-01.mp4"
+  ],
+  motivation: [
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/1000427297.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/1000427303.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/1000427312.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/img_8287.jpeg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/img_9915.jpeg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/klmagnata_7__20261104_001457333.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/klmagnata_7__20261104_001517436.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/klmagnata_7__20261104_001556669.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/klmagnata_7__20261104_001606315.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/klmagnata_7__20261104_001652062.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/klmagnata_7__20261104_001856594.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/klmagnata_7__20261104_002046811.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/klmagnata_7__20261104_002145497.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/klmagnata_7__20261104_002203140.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/projetounohome_20260613_155750_319.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/projetounohome_20260613_155802_757.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/projetounohome_20260613_155833_559.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/projetounohome_20260613_155903_814.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/projetounohome_20260613_171838_541.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/vaideuno_20260613_155457_985.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/vaideuno_20260613_155513_639.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/vaideuno_20260613_170029_918.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/vaideuno_20260613_171916_766.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/welitonofc001-20260222-0004.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/welitonofc001-20260222-0049.jpg",
+    "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/welitonofc001-20260222-0097.jpg"
   ],
   nature: [
     "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80",
@@ -151,15 +238,270 @@ const GALLERIES = {
 
 const CINEMATIC_VIDEOS = [];
 
+/* MCP_VIDEO_BG_ENGINE_V2 */
+const LOCAL_VIDEO_BACKGROUNDS = [
+  "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/flowers/video-casparjade-flowers.mp4",
+  "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/flowers/video-ethereal-art-01.mp4",
+  "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/flowers/video-ethereal-art-02.mp4",
+  "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/flowers/video-ethereal-art-03.mp4",
+  "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/flowers/video-pins-flowers-01.mp4",
+  "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/video-pins-soft-01.mp4"
+];
+
+(function() {
+  if (window.__mcpVideoEngine && window.__mcpVideoEngine.__v2) return;
+  let endingHandled = false;
+  let currentToken = 0;
+
+  function isVideoUrl(url) {
+    return typeof url === 'string' && /\.(mp4|webm|mov|m4v)(\?|$)/i.test(url);
+  }
+
+  function silence(v) {
+    if (!v) return;
+    v.muted = true;
+    v.defaultMuted = true;
+    v.volume = 0;
+    v.playsInline = true;
+    v.loop = false;
+    v.disablePictureInPicture = true;
+    v.setAttribute('muted', '');
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+    v.setAttribute('controlslist', 'nodownload noplaybackrate nofullscreen');
+    v.style.pointerEvents = 'none';
+  }
+
+  function ensureDom() {
+    const host = document.getElementById('bg-slideshow') || document.body;
+    if (!host) return {};
+    let vb = document.getElementById('bg-video-backdrop');
+    if (!vb) {
+      vb = document.createElement('video');
+      vb.id = 'bg-video-backdrop';
+      vb.className = 'bg-video-backdrop';
+      silence(vb);
+      host.prepend(vb);
+    }
+    let v1 = document.getElementById('bg-video-1');
+    if (!v1) {
+      v1 = document.createElement('video');
+      v1.id = 'bg-video-1';
+      v1.className = 'bg-video-layer';
+      silence(v1);
+      host.appendChild(v1);
+    }
+    let v2 = document.getElementById('bg-video-2');
+    if (!v2) {
+      v2 = document.createElement('video');
+      v2.id = 'bg-video-2';
+      v2.className = 'bg-video-layer';
+      silence(v2);
+      host.appendChild(v2);
+    }
+    let vv = document.getElementById('bg-video-vignette');
+    if (!vv) {
+      vv = document.createElement('div');
+      vv.id = 'bg-video-vignette';
+      document.body.insertBefore(vv, host.nextSibling || null);
+    }
+    return { vb, v1, v2, vv };
+  }
+
+  function applyFraming(vid, url) {
+    if (!vid) return;
+    const { vb, vv } = ensureDom();
+    const vw = vid.videoWidth || 0;
+    const vh = vid.videoHeight || 0;
+    if (!vw || !vh) {
+      if (vv) vv.classList.add('visible');
+      return;
+    }
+    const videoAR = vw / vh;
+    const viewAR = (window.innerWidth || 1280) / Math.max(1, window.innerHeight || 720);
+    const ratioGap = Math.max(videoAR / viewAR, viewAR / videoAR);
+    const needsFraming = ratioGap > 1.32;
+
+    vid.classList.toggle('is-framed', needsFraming);
+    if (vv) {
+      vv.classList.add('visible');
+      vv.classList.toggle('portrait-mode', needsFraming);
+    }
+    if (vb) {
+      if (needsFraming) {
+        silence(vb);
+        vb.style.display = 'block';
+        if (vb.getAttribute('src') !== url) {
+          vb.src = url;
+          vb.load();
+        }
+        try { vb.currentTime = vid.currentTime || 0; } catch (e) {}
+        vb.classList.add('active');
+        vb.play().catch(() => {});
+      } else {
+        vb.classList.remove('active');
+        try { vb.pause(); } catch (e) {}
+        vb.style.display = 'none';
+      }
+    }
+  }
+
+  function hideAll() {
+    currentToken++;
+    endingHandled = false;
+    const vb = document.getElementById('bg-video-backdrop');
+    const v1 = document.getElementById('bg-video-1');
+    const v2 = document.getElementById('bg-video-2');
+    const vv = document.getElementById('bg-video-vignette');
+    [v1, v2, vb].forEach(v => {
+      if (!v) return;
+      v.onended = null;
+      v.ontimeupdate = null;
+      v.onerror = null;
+      v.onloadedmetadata = null;
+      v.classList.remove('active', 'is-framed', 'is-dipping');
+      try { v.pause(); } catch (e) {}
+      v.style.display = 'none';
+    });
+    if (vv) vv.classList.remove('visible', 'portrait-mode', 'ending-pulse');
+  }
+
+  function play(url, preloadNextUrl, onAdvance, _retry) {
+    const retryCount = _retry || 0;
+    const { v1, v2, vv } = ensureDom();
+    if (!v1 || !v2) return;
+
+    const myToken = ++currentToken;
+    endingHandled = false;
+    v1.style.display = 'block';
+    v2.style.display = 'block';
+
+    const useFirst = !v1.classList.contains('active');
+    const activeVid = useFirst ? v1 : v2;
+    const prevVid = useFirst ? v2 : v1;
+
+    silence(activeVid);
+    silence(prevVid);
+
+    prevVid.onended = null;
+    prevVid.ontimeupdate = null;
+    prevVid.onerror = null;
+    prevVid.classList.remove('active', 'is-dipping');
+
+    activeVid.classList.remove('is-dipping');
+    if (vv) vv.classList.remove('ending-pulse');
+
+    if (activeVid.getAttribute('src') !== url) {
+      activeVid.src = url;
+      activeVid.load();
+    } else {
+      try { activeVid.currentTime = 0; } catch (e) {}
+    }
+
+    activeVid.onloadedmetadata = () => applyFraming(activeVid, url);
+    if (activeVid.readyState >= 1) applyFraming(activeVid, url);
+
+    activeVid.classList.add('active');
+    activeVid.play().catch(() => {});
+
+    if (preloadNextUrl && isVideoUrl(preloadNextUrl) && prevVid.getAttribute('src') !== preloadNextUrl) {
+      setTimeout(() => {
+        if (myToken !== currentToken) return;
+        if (!prevVid.classList.contains('active')) {
+          prevVid.src = preloadNextUrl;
+          prevVid.preload = 'auto';
+          prevVid.load();
+        }
+      }, 600);
+    }
+
+    const triggerAdvance = () => {
+      if (myToken !== currentToken || endingHandled) return;
+      endingHandled = true;
+      activeVid.ontimeupdate = null;
+      activeVid.onended = null;
+      activeVid.classList.add('is-dipping');
+      if (vv) vv.classList.add('ending-pulse');
+      setTimeout(() => {
+        if (myToken !== currentToken) return;
+        if (typeof onAdvance === 'function') onAdvance();
+      }, 650);
+    };
+
+    activeVid.ontimeupdate = () => {
+      if (myToken !== currentToken) return;
+      if (activeVid.duration && activeVid.duration > 2.2) {
+        const remaining = activeVid.duration - activeVid.currentTime;
+        if (remaining <= 0.9 && !endingHandled) triggerAdvance();
+      }
+      const vb = document.getElementById('bg-video-backdrop');
+      if (vb && vb.classList.contains('active') && Math.abs((vb.currentTime || 0) - (activeVid.currentTime || 0)) > 0.35) {
+        try { vb.currentTime = activeVid.currentTime; } catch (e) {}
+      }
+    };
+
+    activeVid.onended = () => triggerAdvance();
+    activeVid.onerror = () => {
+      if (myToken !== currentToken) return;
+      if (retryCount < 3 && typeof onAdvance === 'function') {
+        activeVid.onerror = null;
+        setTimeout(() => {
+          if (myToken === currentToken) onAdvance();
+        }, 250);
+      }
+    };
+  }
+
+  function pause() {
+    const v1 = document.getElementById('bg-video-1');
+    const v2 = document.getElementById('bg-video-2');
+    const vb = document.getElementById('bg-video-backdrop');
+    [v1, v2, vb].forEach(v => { if (v && !v.paused) { try { v.pause(); } catch (e) {} } });
+  }
+
+  function resume() {
+    const v1 = document.getElementById('bg-video-1');
+    const v2 = document.getElementById('bg-video-2');
+    const vb = document.getElementById('bg-video-backdrop');
+    [v1, v2, vb].forEach(v => {
+      if (v && v.classList.contains('active') && v.style.display !== 'none' && v.paused) {
+        silence(v);
+        v.play().catch(() => {});
+      }
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    const v1 = document.getElementById('bg-video-1');
+    const v2 = document.getElementById('bg-video-2');
+    const active = [v1, v2].find(v => v && v.classList.contains('active') && v.style.display !== 'none');
+    if (active && active.getAttribute('src')) applyFraming(active, active.getAttribute('src'));
+  }, { passive: true });
+
+  window.__mcpVideoEngine = {
+    __v2: true,
+    LOCAL_VIDEO_BACKGROUNDS,
+    isVideoUrl,
+    silence,
+    ensureDom,
+    applyFraming,
+    hideAll,
+    play,
+    pause,
+    resume
+  };
+})();
+
+
 const GALLERIES_POOL = [
-  "soft", "red", "nature", "space", "galaxybits", "softaurora", "particles", "ghostfibers", "plasmawave", "strands", "siderays", "beams", "floatinglines", "silk", "radar", "ripplegrid", "pixelblast", "magicrings", "gridscan", "liquidchrome", "linewaves", "ferrofluid", "dither", "darkveil", "webthreads", "topography", "balatro", "faultyterminal", "morphslider", "antigravity", "aurora", "letterglitch", "plasma", "liquidether", "orb", "prism", "prismaticburst", "lightning", "evileye", "lighttunnel", "ancidsquares", "moltenmetal"
+  "soft", "red", "nature", "space", "videobackground", "galaxybits", "softaurora", "particles", "ghostfibers", "plasmawave", "strands", "siderays", "beams", "floatinglines", "silk", "radar", "ripplegrid", "pixelblast", "magicrings", "gridscan", "liquidchrome", "linewaves", "ferrofluid", "dither", "darkveil", "webthreads", "topography", "balatro", "faultyterminal", "morphslider", "antigravity", "aurora", "letterglitch", "plasma", "liquidether", "orb", "prism", "prismaticburst", "lightning", "evileye", "lighttunnel", "ancidsquares", "moltenmetal"
 ];
 
 const webglTypes = [
   "softaurora", "particles", "ghostfibers", "plasmawave", "strands", "siderays", "beams", "floatinglines", "silk", "radar", "ripplegrid", "pixelblast", "magicrings", "gridscan", "liquidchrome", "linewaves", "ferrofluid", "dither", "darkveil", "webthreads", "topography", "balatro", "faultyterminal", "morphslider", "antigravity", "aurora", "letterglitch", "plasma", "liquidether", "orb", "prism", "prismaticburst", "lightning", "evileye", "lighttunnel", "ancidsquares", "moltenmetal"
 ];
 
-const VALID_BG_CATEGORIES = new Set(["random", "galaxybits", ...Object.keys(GALLERIES), ...webglTypes]);
+const VALID_BG_CATEGORIES = new Set(["random", "galaxybits", "video", "videobackground", ...Object.keys(GALLERIES), ...webglTypes]);
 
 function getRandomGalleryFromPool() {
   return GALLERIES_POOL[Math.floor(Math.random() * GALLERIES_POOL.length)];
@@ -3427,6 +3769,7 @@ function initBackground() {
       red: "🔴 Crimson Cyber",
       nature: "🌿 Zen Nature",
       space: "🌌 Deep Cosmos",
+      videobackground: "🎞️ Video Background",
       galaxybits: "✨ Shaders Rotativos"
     };
     updateIndicator(labels[effectiveCategory] || `✨ ${effectiveCategory.toUpperCase()}`);
@@ -3434,6 +3777,7 @@ function initBackground() {
     // Rotação de GalaxyBits (todos os shaders)
     if (effectiveCategory === "galaxybits") {
       isVideoLoopRunning = false;
+      if (window.__mcpVideoEngine) window.__mcpVideoEngine.hideAll();
       if (video1) video1.style.display = "none";
       if (video2) video2.style.display = "none";
       if (layer1) layer1.style.display = "none";
@@ -3467,6 +3811,7 @@ function initBackground() {
     // Shader WebGL Individual
     if (webglTypes.includes(effectiveCategory)) {
       isVideoLoopRunning = false;
+      if (window.__mcpVideoEngine) window.__mcpVideoEngine.hideAll();
       if (video1) video1.style.display = "none";
       if (video2) video2.style.display = "none";
       if (layer1) layer1.style.display = "none";
@@ -3483,25 +3828,62 @@ function initBackground() {
       if (webglContainer) webglContainer.style.display = "none";
     }
 
-    // Vídeo Cinematográfico
-    if (effectiveCategory === "video") {
+    // MCP_MIXED_MEDIA_V2 — Vídeo Cinematográfico & Video Background (Local/Supabase)
+    if (effectiveCategory === "video" || effectiveCategory === "videobackground") {
+      if (bgInterval) { clearInterval(bgInterval); bgInterval = null; }
       if (layer1) layer1.style.display = "none";
       if (layer2) layer2.style.display = "none";
-      if (!isVideoLoopRunning) {
-        isVideoLoopRunning = true;
-        playNextVideoTrack();
+      const vPool = effectiveCategory === "videobackground"
+        ? (window.__mcpVideoEngine ? window.__mcpVideoEngine.LOCAL_VIDEO_BACKGROUNDS : [])
+        : CINEMATIC_VIDEOS;
+      if (vPool && vPool.length > 0 && window.__mcpVideoEngine) {
+        if (!isVideoLoopRunning || window.__mcpCurrentVideoMode !== effectiveCategory) {
+          isVideoLoopRunning = true;
+          window.__mcpCurrentVideoMode = effectiveCategory;
+          const runLoop = () => {
+            if (!isVideoLoopRunning || window.__mcpCurrentVideoMode !== effectiveCategory) return;
+            const cUrl = vPool[currentVidIdx % vPool.length];
+            const nIdx = (currentVidIdx + 1) % vPool.length;
+            window.__mcpVideoEngine.play(cUrl, vPool[nIdx], () => {
+              if (!isVideoLoopRunning || window.__mcpCurrentVideoMode !== effectiveCategory) return;
+              currentVidIdx = nIdx;
+              runLoop();
+            });
+          };
+          runLoop();
+        }
       }
       return;
     }
 
-    // Imagens Normais
+    // Imagens & Galerias Mistas (Fotos + Vídeos)
+    const nextUrl = getNextBgUrl(effectiveCategory);
+    if (window.__mcpVideoEngine && window.__mcpVideoEngine.isVideoUrl(nextUrl)) {
+      isVideoLoopRunning = false;
+      window.__mcpCurrentVideoMode = "mixed";
+      if (bgInterval) { clearInterval(bgInterval); bgInterval = null; }
+      if (layer1) layer1.style.display = "none";
+      if (layer2) layer2.style.display = "none";
+      const list = GALLERIES[effectiveCategory] || [];
+      const peekNext = list.length ? list[currentBgIndex % list.length] : null;
+      window.__mcpVideoEngine.play(nextUrl, peekNext, () => {
+        if (window.__mcpCurrentVideoMode !== "mixed") return;
+        window.__mcpCurrentVideoMode = null;
+        changeBackground();
+        startBgInterval();
+      });
+      return;
+    }
+
     isVideoLoopRunning = false;
-    if (video1) video1.style.display = "none";
-    if (video2) video2.style.display = "none";
+    window.__mcpCurrentVideoMode = null;
+    if (window.__mcpVideoEngine) window.__mcpVideoEngine.hideAll();
+    else {
+      if (video1) video1.style.display = "none";
+      if (video2) video2.style.display = "none";
+    }
     if (layer1) layer1.style.display = "block";
     if (layer2) layer2.style.display = "block";
-
-    const nextUrl = getNextBgUrl(effectiveCategory);
     const nextLayer = (activeSlide === layer1) ? layer2 : layer1;
     
     if (nextLayer) {
@@ -3524,10 +3906,10 @@ function initBackground() {
       bgInterval = null;
     }
     // Para shaders WebGL individuais fixos, mantém contínuo sem re-execuções desnecessárias
-    if (webglTypes.includes(wallpaperCategory)) {
+    if (webglTypes.includes(wallpaperCategory) || wallpaperCategory === "video" || wallpaperCategory === "videobackground" || window.__mcpCurrentVideoMode === "mixed" || window.__mcpRotativeEnabled === false) {
       return;
     }
-    bgInterval = setInterval(() => { if (document.hidden) return; changeBackground(); }, bgSpeed);
+    bgInterval = setInterval(() => { if (document.hidden || window.__mcpRotativeEnabled === false) return; changeBackground(); }, bgSpeed);
   }
 
   startBgInterval();
@@ -3537,6 +3919,7 @@ function initBackground() {
       clearInterval(bgInterval);
       bgInterval = null;
     }
+    if (window.__mcpVideoEngine) window.__mcpVideoEngine.pause();
     if (video1 && !video1.paused) {
       try { video1.pause(); } catch(e) {}
     }
@@ -3552,7 +3935,8 @@ function initBackground() {
   window.resumeBackgroundEngine = function() {
     startBgInterval();
     const effective = currentEffectiveCategory || wallpaperCategory;
-    if (effective === "video") {
+    if (effective === "video" || effective === "videobackground" || window.__mcpCurrentVideoMode === "mixed") {
+      if (window.__mcpVideoEngine) window.__mcpVideoEngine.resume();
       if (video1 && video1.paused) try { video1.play(); } catch(e) {}
       if (video2 && video2.paused) try { video2.play(); } catch(e) {}
     } else if (webglTypes.includes(effective) || effective === "galaxybits") {
@@ -4274,3 +4658,70 @@ document.addEventListener('visibilitychange', () => {
     flushAllPlaybackMemorySnapshots();
   }
 });
+
+
+/* MCP_ROTATION_PRESETS_BIND_V2 */
+(function() {
+  function initMcpRotPresets() {
+    document.querySelectorAll('[data-mcp-rot-presets]').forEach(container => {
+      if (container.dataset.bound === '1') return;
+      container.dataset.bound = '1';
+      const sliderId = container.dataset.mcpRotPresets;
+      const storageKey = container.dataset.storageKey || 'mcp_speed';
+      const toggleKey = container.dataset.toggleKey || 'mcp_rotative_enabled';
+      const slider = document.getElementById(sliderId);
+      const toggleBtn = container.querySelector('[data-rot-toggle]');
+      const chips = container.querySelectorAll('.mcp-rot-chip');
+
+      const syncChips = (sec) => {
+        chips.forEach(c => c.classList.toggle('active', parseInt(c.dataset.sec, 10) === sec));
+      };
+
+      const getRotEnabled = () => localStorage.getItem(toggleKey) !== 'false';
+      const setRotEnabled = (on) => {
+        localStorage.setItem(toggleKey, on ? 'true' : 'false');
+        window.__mcpRotativeEnabled = on;
+        if (toggleBtn) {
+          toggleBtn.classList.toggle('active', on);
+          toggleBtn.textContent = on ? 'AUTO: ON' : 'AUTO: OFF';
+        }
+        if (!on && typeof window.pauseBackgroundEngine === 'function') {
+          // Pause only timer, keep current media alive
+        }
+      };
+
+      const savedMs = parseInt(localStorage.getItem(storageKey) || '10000', 10);
+      const initialSec = Math.max(5, Math.min(120, Math.round((isNaN(savedMs) ? 10000 : savedMs) / 1000)));
+      if (slider) {
+        slider.min = '5';
+        slider.max = '120';
+        slider.value = String(initialSec);
+        slider.addEventListener('input', () => syncChips(parseInt(slider.value, 10)));
+      }
+      syncChips(initialSec);
+      setRotEnabled(getRotEnabled());
+
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const sec = Math.max(5, Math.min(120, parseInt(chip.dataset.sec, 10) || 25));
+          localStorage.setItem(storageKey, String(sec * 1000));
+          if (slider) {
+            slider.value = String(sec);
+            slider.dispatchEvent(new Event('input', { bubbles: true }));
+            slider.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          syncChips(sec);
+        });
+      });
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          setRotEnabled(!getRotEnabled());
+          if (getRotEnabled() && typeof window.resumeBackgroundEngine === 'function') window.resumeBackgroundEngine();
+        });
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMcpRotPresets);
+  else initMcpRotPresets();
+})();
